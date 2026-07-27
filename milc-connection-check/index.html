@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dairy Connection Check | Milc Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2B2B;
+  --ink-2:#4A4A46;
+  --ink-3:#77776F;
+  --green:#57892A;
+  --green-d:#3E6A1B;
+  --green-deep:#2B4A12;
+  --green-pale:#C9DCB5;
+  --green-wash:#EDF3E5;
+  --cream:#F4F4F1;
+  --line:#E2E2DC;
+  --line-2:#D2D2C9;
+  --white:#fff;
+  --dawn-1:#FBE3B8;
+  --dawn-2:#F3C98A;
+  --dawn-3:#C9CBB4;
+  --risk-h:#B0402A;
+  --risk-m:#C08526;
+  --risk-l:#57892A;
+  --sans:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --cond:"Roboto Condensed","Roboto",system-ui,sans-serif;
+  --r:14px;
+  --shadow:0 1px 2px rgba(43,43,43,.05),0 8px 24px -12px rgba(43,43,43,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.14}
+p{margin:0 0 .9em}
+p:last-child{margin-bottom:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+a{color:var(--green-d)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.narrow{width:min(880px,calc(100% - 40px));margin:0 auto}
+.hide{display:none !important}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:60}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;cursor:pointer}
+.logo svg{display:block}
+.logo b{font-weight:700;font-size:20px;line-height:.98;letter-spacing:-.02em}
+.logo b span{display:block;font-weight:400;font-size:20px}
+.topbar nav{margin-left:auto;display:flex;gap:22px;font-size:14.5px;color:#D9D9D4}
+.topbar nav span{white-space:nowrap}
+.tb-phone{font-size:14.5px;color:#D9D9D4}
+@media(max-width:820px){.topbar nav,.tb-phone{display:none}}
+
+/* ---------- HOME ---------- */
+.hero{position:relative;overflow:hidden;background:var(--ink);min-height:min(760px,88vh);display:flex;align-items:stretch}
+.hero-sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:5;width:100%;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0 70px}
+@media(max-width:960px){.hero-inner{grid-template-columns:1fr;gap:12px;padding:40px 0 52px}}
+.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:700;color:var(--green-pale)}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,66px);font-weight:700;margin:16px 0 18px;text-shadow:0 2px 26px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--green-pale)}
+.hero-sub{color:#EDEDE7;font-size:clamp(16px,1.5vw,18.5px);max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.ticks{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:11px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;color:#F1F1EC;font-size:15.5px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.tick{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-top:1px}
+.tick svg{width:13px;height:13px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 30px;background:var(--green);color:#fff;font-weight:700;font-size:16px;transition:background .18s,transform .18s;text-decoration:none}
+.btn:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:#000}
+.btn.out{background:#fff;color:var(--green-d);border:1.5px solid var(--line-2)}
+.btn.out:hover{background:var(--green-wash);border-color:var(--green)}
+.btn.sm{padding:11px 20px;font-size:14.5px}
+
+/* signature: connect map */
+.cmap-shell{position:relative}
+.cmap-card{background:rgba(24,26,20,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px 16px 12px}
+.cmap-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.cmap-head .lbl{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72)}
+.cmap-count{font-family:var(--cond);font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cmap-count.done{background:var(--green);}
+#cmap{width:100%;height:auto;display:block;touch-action:manipulation}
+.cmap-hint{text-align:center;color:rgba(255,255,255,.66);font-size:12.5px;margin-top:2px;min-height:19px;transition:color .3s}
+.cmap-hint.done{color:var(--green-pale);font-weight:500}
+.cnode{cursor:pointer}
+.cnode-ring{transition:fill .45s,stroke .45s,r .45s}
+.cnode-txt{font-family:var(--cond);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:rgba(255,255,255,.55);transition:fill .45s}
+.cnode.on .cnode-txt{fill:#fff}
+.cline{stroke:rgba(255,255,255,.2);stroke-width:1.4;stroke-dasharray:3 5}
+.cline.on{stroke:var(--green-pale);stroke-width:2.2;stroke-dasharray:none}
+
+/* below fold */
+.band{padding:74px 0}
+.band.pale{background:var(--white)}
+.kicker{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:700;color:var(--green-d);margin-bottom:12px}
+.band h2{font-size:clamp(27px,3.3vw,38px);margin-bottom:14px}
+.lede{color:var(--ink-2);font-size:17.5px;max-width:62ch}
+
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+@media(max-width:820px){.lanes{grid-template-columns:1fr}}
+.lane{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;transition:border-color .18s,transform .18s,box-shadow .18s}
+.lane:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow)}
+.lane .ic{width:46px;height:46px;border-radius:12px;background:var(--green-wash);display:grid;place-items:center;margin-bottom:16px}
+.lane h3{font-size:22px;margin-bottom:8px}
+.lane p{color:var(--ink-2);font-size:15px}
+.lane .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;color:var(--green-d);font-weight:700;font-size:15px}
+.lane .tag{position:absolute;top:22px;right:22px;font-family:var(--cond);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media(max-width:820px){.six{grid-template-columns:1fr}}
+.six div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.six b{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--green-d);margin-bottom:6px}
+.six p{font-size:14.6px;color:var(--ink-2)}
+.six h4{font-size:17px;margin-bottom:5px}
+
+.strip{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.strip span{font-size:14.5px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.strip svg{flex:0 0 auto}
+
+/* ---------- QUIZ ---------- */
+.quiz{padding:34px 0 90px;min-height:70vh}
+.qbar{position:sticky;top:62px;z-index:40;background:var(--cream);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.qbar .wrap{display:flex;align-items:center;gap:16px}
+.qback{background:none;border:0;padding:6px 10px 6px 4px;color:var(--ink-2);font-size:14.5px;display:flex;align-items:center;gap:6px;border-radius:8px}
+.qback:hover{color:var(--green-d);background:var(--green-wash)}
+.prog{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.qcount{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);white-space:nowrap}
+.qcard{max-width:800px;margin:44px auto 0;animation:qin .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qlane{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:700;color:var(--green-d);margin-bottom:12px}
+.qcard h2{font-size:clamp(24px,3.1vw,32px);margin-bottom:10px}
+.qwhy{color:var(--ink-3);font-size:15px;margin-bottom:26px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:15px 18px;font-size:16px;display:flex;align-items:center;gap:14px;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover{border-color:var(--green);background:var(--green-wash)}
+.opt .dot{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:2px solid var(--line-2);transition:border-color .15s,background .15s}
+.opt.sel{border-color:var(--green);background:var(--green-wash)}
+.opt.sel .dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #fff}
+.opt small{display:block;color:var(--ink-3);font-size:13.5px;margin-top:2px}
+.own{margin-top:20px;border-top:1px dashed var(--line-2);padding-top:18px}
+.own label{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.own textarea,.own input,.gate input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;font-family:inherit;font-size:15.5px;background:#fff;resize:vertical}
+.own textarea:focus,.own input:focus,.gate input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.own .note{font-size:13px;color:var(--ink-3);margin-top:8px}
+.mic{margin-top:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--ink-2);display:inline-flex;gap:7px;align-items:center}
+.mic.rec{border-color:var(--risk-h);color:var(--risk-h)}
+.qnext{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* grid question */
+.gq{display:grid;gap:9px}
+.gq-row{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s}
+.gq-row.done{border-color:var(--green-pale)}
+.gq-row b{display:block;font-size:15.5px;font-weight:500;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:7px 13px;font-size:13.4px;color:var(--ink-2);transition:all .14s}
+.chip:hover{border-color:var(--green);color:var(--green-d)}
+.chip.sel{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
+
+/* ---------- GATE ---------- */
+.gate{max-width:640px;margin:44px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow);animation:qin .4s}
+.gate h2{font-size:29px;margin-bottom:10px}
+.gate .teaser{background:var(--green-wash);border:1px solid var(--green-pale);border-radius:12px;padding:16px 18px;margin:20px 0 24px}
+.gate .teaser b{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--green-d);margin-bottom:6px}
+.gate .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.gate .fields{grid-template-columns:1fr}}
+.gate .full{grid-column:1/-1}
+.gate .err{color:var(--risk-h);font-size:14px;margin-top:12px}
+.gate .fine{font-size:13px;color:var(--ink-3);margin-top:16px}
+
+/* ---------- REPORT ---------- */
+.rep{padding-bottom:80px}
+.rephero{background:var(--ink);color:#fff;padding:46px 0 40px;position:relative;overflow:hidden}
+.rephero:after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(87,137,42,.45),transparent 66%)}
+.rephero .wrap{position:relative;z-index:2}
+.rh-kick{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:var(--green-pale)}
+.rh-for{color:#B9B9B2;font-size:13.5px;margin-top:6px;font-family:var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.rh-score{display:flex;align-items:flex-end;gap:16px;margin:18px 0 6px}
+.rh-score b{font-size:clamp(56px,9vw,92px);line-height:.86;font-weight:900;letter-spacing:-.04em}
+.rh-score span{color:#B9B9B2;font-size:14.5px;padding-bottom:10px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em}
+.rh-line{font-size:clamp(17px,2.1vw,21px);max-width:62ch;color:#F0F0EA}
+.demo-note{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:13px 16px;font-size:13.8px;color:#DCDCD5}
+.demo-note b{color:#fff}
+.demo-rib{position:fixed;right:0;bottom:0;z-index:70;background:var(--ink);color:#fff;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;font-weight:700;padding:7px 14px;border-radius:10px 0 0 0}
+
+.toc{background:var(--white);border-bottom:1px solid var(--line);padding:26px 0}
+.toc-g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:900px){.toc-g{grid-template-columns:repeat(2,1fr)}}
+.toc-g a{display:block;text-decoration:none;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:13px 14px;transition:border-color .15s,background .15s}
+.toc-g a:hover{border-color:var(--green);background:var(--green-wash)}
+.toc-g b{display:block;font-family:var(--cond);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+.toc-g strong{display:block;font-size:15.5px;margin:3px 0 3px}
+.toc-g span{font-size:13px;color:var(--ink-3);line-height:1.35;display:block}
+
+.part{padding:62px 0 8px;scroll-margin-top:70px}
+.part-head{border-top:3px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.part-head .n{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:var(--green-d)}
+.part-head h2{font-size:clamp(30px,4.2vw,44px);margin:6px 0 10px}
+.part-head p{color:var(--ink-2);font-size:16.5px;max-width:74ch}
+.sec{margin-bottom:26px}
+.sec-lbl{font-family:var(--cond);text-transform:uppercase;letter-spacing:.15em;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card .sub{color:var(--ink-3);font-size:14.6px;margin-bottom:16px}
+.hr{height:1px;background:var(--line);margin:20px 0}
+.tiny{font-size:13.2px;color:var(--ink-3);line-height:1.5}
+
+.fifteen{background:var(--green-deep);color:#fff;border-radius:var(--r);padding:26px 28px}
+.fifteen h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:.15em;font-size:12.5px;color:var(--green-pale);margin-bottom:14px}
+.fifteen ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.fifteen li{font-size:16.4px;line-height:1.45}
+.fifteen li b{color:#fff}
+
+.verdictbar{background:var(--green-deep);color:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.25fr);gap:30px;align-items:center}
+@media(max-width:880px){.verdictbar{grid-template-columns:1fr;gap:22px;padding:24px}}
+.verdictbar .t{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;color:var(--green-pale)}
+.vb-word{font-size:clamp(33px,5vw,50px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:9px 0 11px}
+.verdictbar p{font-size:14.8px;color:#D6E3C8;margin:0}
+.verdictbar p b{color:#fff}
+.vb-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+@media(max-width:520px){.vb-strip{grid-template-columns:1fr 1fr}}
+.vb-seg{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 11px 11px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:flex-start}
+.vb-seg span{font-family:var(--cond);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.62);display:block}
+.vb-seg b{font-size:13.4px;font-weight:700;line-height:1.2;margin-top:4px;display:block}
+.vb-seg i{display:block;font-style:normal;font-size:11.8px;line-height:1.35;color:rgba(255,255,255,.7);margin-top:6px}
+.vb-seg.on i{color:rgba(27,46,11,.82)}
+.vb-seg em{display:block;font-style:normal;font-family:var(--cond);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:6px}
+.vb-seg.on{background:#7FB23C;border-color:#7FB23C;color:#1B2E0B}
+.vb-seg.on span{color:rgba(27,46,11,.72)}
+.vb-seg.on em{color:#1B2E0B}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.tile .t{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.tile .v{font-size:21px;font-weight:900;letter-spacing:-.025em;margin:4px 0 5px;line-height:1.15}
+.tile .d{font-size:12.9px;color:var(--ink-2);line-height:1.45}
+
+.whatis{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:15px 18px;font-size:14.6px;color:#E4E4DD;line-height:1.55;margin-top:22px}
+.whatis b{color:#fff}
+.whatis.home{background:var(--green-wash);border-color:var(--green-pale);color:var(--ink-2);margin:0 0 26px}
+.whatis.home b{color:var(--green-deep)}
+
+.cards4{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4{grid-template-columns:1fr}}
+.vc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:19px 20px}
+.vc .t{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700;color:var(--ink-3)}
+.vc .v{font-size:29px;font-weight:900;letter-spacing:-.03em;margin:5px 0 7px;line-height:1.05}
+.vc .v.sm{font-size:22px}
+.vc .d{font-size:13.4px;color:var(--ink-2);line-height:1.45}
+.vc.hl{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.vc.hl .t{color:var(--green-pale)}.vc.hl .d{color:#DCE7CE}
+.vc.wide{grid-column:1/-1}
+
+.ladder{display:grid;gap:8px;margin-top:14px}
+.rung{border:1px solid var(--line);border-radius:12px;padding:14px 17px;background:#fff;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline}
+.rung .band-n{font-weight:700;font-size:16.5px;white-space:nowrap}
+.rung .band-r{font-family:var(--cond);font-size:13px;color:var(--ink-3);letter-spacing:.05em;display:block;font-weight:400}
+.rung p{font-size:14.4px;color:var(--ink-2);margin:0}
+.rung.you{border:2px solid var(--green);background:var(--green-wash)}
+.rung.you .youtag{display:inline-block;background:var(--green);color:#fff;font-family:var(--cond);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.rung.next p b{color:var(--green-d)}
+
+.pill-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:12px}
+.pill-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.pill-top h4{font-size:19px}
+.badge{font-family:var(--cond);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ink);color:#fff}
+.badge.warn{background:var(--risk-h)}
+.badge.grey{background:var(--cream);color:var(--ink-3);border:1px solid var(--line)}
+.pill-score{margin-left:auto;font-size:23px;font-weight:900;letter-spacing:-.02em}
+.pill-score span{font-size:13px;font-weight:400;color:var(--ink-3)}
+.pill-desc{font-size:14.4px;color:var(--ink-2);margin-bottom:14px}
+.bar{position:relative;height:34px;background:var(--cream);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:9px}
+.bar .typ{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(87,137,42,.09) 0 6px,rgba(87,137,42,.03) 6px 12px)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:8px 0 0 8px;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.bar .you{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar .lab{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--cond);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#fff;text-transform:uppercase}
+.anchors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+@media(max-width:640px){.anchors{grid-template-columns:1fr}}
+.anchors div{background:var(--cream);border-radius:9px;padding:10px 13px;font-size:13.6px;color:var(--ink-2)}
+.anchors b{color:var(--ink)}
+.rows{display:grid;gap:7px}
+.row-a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--cream);border-radius:9px;padding:10px 14px}
+.row-a i{font-style:normal;display:block;font-size:13.3px;color:var(--ink-3);margin-top:2px}
+.row-a b{font-size:14.8px;font-weight:500}
+.row-a .s{font-weight:900;font-size:17px}
+.readrow{font-size:13.2px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+
+/* whiteboard map */
+.wbmap{background:var(--ink);border-radius:var(--r);padding:22px;color:#fff}
+.wbmap h3{color:#fff;font-size:20px}
+.wbmap .sub{color:#B9B9B2}
+.wbstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:640px){.wbstats{grid-template-columns:1fr}}
+.wbstats div{background:rgba(255,255,255,.08);border-radius:10px;padding:13px 15px}
+.wbstats b{display:block;font-size:25px;font-weight:900;letter-spacing:-.02em}
+.wbstats span{font-size:13px;color:#C9C9C2;line-height:1.4;display:block;margin-top:3px}
+.wblegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.8px;color:#C9C9C2}
+.wblegend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+.pkv{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pkv ul{margin:0 0 14px;padding-left:20px;display:grid;gap:8px}
+.pkv li{font-size:15.4px;color:var(--ink-2)}
+.pkv li b{color:var(--ink)}
+.ruleline{background:var(--cream);border-left:3px solid var(--green);border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.8px}
+
+.workblock{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:20px}
+.workblock ul{margin:0;padding-left:19px;display:grid;gap:9px}
+.workblock li{font-size:15.2px;color:var(--ink-2);line-height:1.5}
+.workblock li b{color:var(--ink)}
+.workblock .eq{font-family:var(--cond);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.bignum{text-align:center;padding:8px 0 4px}
+.bignum b{display:block;font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.bignum span{display:block;font-size:14.5px;color:var(--ink-3);margin-top:8px}
+
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.checks{grid-template-columns:1fr}}
+.check{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column}
+.check p{flex:1}
+.check .kick{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--ink-3)}
+.check h4{font-size:18.5px;margin:5px 0 7px}
+.check p{font-size:14.6px;color:var(--ink-2)}
+.riskpill{display:inline-block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px;color:#fff;margin:10px 0 8px}
+.riskpill.h{background:var(--risk-h)}.riskpill.m{background:var(--risk-m)}.riskpill.l{background:var(--risk-l)}
+.printed{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--ink-3)}
+
+/* compact gap tables */
+.gtable{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gtable table{width:100%;border-collapse:collapse}
+.gtable th{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:10.5px;font-weight:700;color:var(--ink-3);text-align:left;padding:12px 16px;background:var(--cream);border-bottom:1px solid var(--line);white-space:nowrap}
+.gtable td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.4px;color:var(--ink-2)}
+.gtable tr:last-child td{border-bottom:0}
+.gtable td b{display:block;font-size:15.4px;font-weight:500;color:var(--ink)}
+.gtable td i{display:block;font-style:normal;font-size:13.3px;color:var(--ink-3);margin-top:3px}
+.gtable .r{text-align:right;white-space:nowrap}
+.gtable .r b{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.gtable .sev{display:inline-block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.gtable .sev.h{background:var(--risk-h)}.gtable .sev.m{background:var(--risk-m)}
+.gtable .modpill{margin:0}
+@media(max-width:760px){
+  .gtable thead{display:none}
+  .gtable table,.gtable tbody,.gtable tr,.gtable td{display:block;width:100%}
+  .gtable tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .gtable tr:last-child{border-bottom:0}
+  .gtable td{border-bottom:0;padding:7px 16px}
+  .gtable td:before{content:attr(data-l);display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+  .gtable .r{text-align:left}
+}
+.painR .good{margin-top:12px;padding-top:11px;border-top:1px solid var(--green-pale);font-size:14.2px;color:var(--green-deep)}
+
+.reg{display:grid;gap:8px}
+.regrow{background:#fff;border:1px solid var(--line);border-left-width:4px;border-radius:0 12px 12px 0;padding:15px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start}
+@media(max-width:700px){.regrow{grid-template-columns:1fr;gap:8px}}
+.regrow.h{border-left-color:var(--risk-h)}.regrow.m{border-left-color:var(--risk-m)}
+.regrow .sev{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.regrow.h .sev{background:var(--risk-h)}.regrow.m .sev{background:var(--risk-m)}
+.regrow b{font-size:16px}
+.regrow .p{font-family:var(--cond);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin:2px 0 7px}
+.regrow p{font-size:14.2px;color:var(--ink-2);margin:0 0 7px}
+.regrow .fix{font-size:14.2px;color:var(--ink)}
+.regrow .fix b{font-size:14.2px;color:var(--green-d)}
+.regrow .sc{font-weight:900;font-size:19px;white-space:nowrap}
+
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.mods{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mods{grid-template-columns:1fr}}
+.mod{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 18px}
+.mod b{display:block;font-size:16.5px;color:var(--green-d);margin-bottom:5px}
+.mod p{font-size:13.8px;color:var(--ink-2)}
+
+.painrow{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:stretch;margin-bottom:12px}
+@media(max-width:800px){.painrow{grid-template-columns:1fr;gap:0}}
+.painL{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px 20px}
+.painR{background:var(--green-wash);border:1px solid var(--green-pale);border-radius:12px;padding:19px 20px}
+.painA{display:grid;place-items:center;color:var(--green);font-size:22px;font-weight:700}
+@media(max-width:800px){.painA{height:26px}}
+.painL .k,.painR .k{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.painR .k{color:var(--green-d)}
+.quo{font-size:17px;font-weight:500;line-height:1.4;margin-bottom:10px}
+.painL .meta{font-size:13.4px;color:var(--ink-3);margin-bottom:4px}
+.painL .why{font-size:14.2px;color:var(--ink-2);margin-top:9px}
+.modpill{display:inline-block;background:var(--green);color:#fff;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;margin-bottom:9px}
+.painR p{font-size:14.6px;color:var(--ink-2)}
+
+.rank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px 21px;margin-bottom:10px}
+.rank .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rank .num{font-family:var(--cond);font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.1em}
+.rank h4{font-size:19px}
+.rank .sc{margin-left:auto;font-weight:900;font-size:19px}
+.rank .sc em{font-style:normal;font-weight:400;font-size:13.4px;color:var(--ink-3)}
+.rank .phasetag{display:inline-block;margin:9px 0 0 8px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--cream);border:1px solid var(--line);color:var(--ink-3);vertical-align:top}
+.rank .maths{background:var(--cream);border-radius:9px;padding:12px 15px;font-size:13.4px;color:var(--ink-2);margin:11px 0 10px;line-height:1.6}
+.rank .maths .eq{font-family:var(--cond);font-weight:700;color:var(--ink);font-size:14.5px;display:block;margin-top:6px}
+.rank .wins{font-size:14.6px;color:var(--ink-2)}
+
+.states{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.states{grid-template-columns:1fr}}
+.state{border-radius:var(--r);padding:22px}
+.state.today{background:#fff;border:1px solid var(--line)}
+.state.day90{background:var(--green-deep);color:#fff}
+.state .k{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;margin-bottom:14px}
+.state.today .k{color:var(--ink-3)}.state.day90 .k{color:var(--green-pale)}
+.state ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.state li{font-size:14.6px;line-height:1.45}
+.state.today li b{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--ink-3);font-weight:700;margin-bottom:2px}
+.state.day90 li{padding-left:20px;position:relative;color:#E6EEDD}
+.state.day90 li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green-pale)}
+.state .one{margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);font-size:14.4px;font-style:italic}
+.state.day90 .one{border-top-color:rgba(255,255,255,.2);color:#D6E3C8}
+
+.phase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:10px;border-left:4px solid var(--green)}
+.phase .k{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--green-d)}
+.phase h4{font-size:20px;margin:5px 0 8px}
+.phase .owner{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:9px}
+.phase p{font-size:14.8px;color:var(--ink-2)}
+.phase .rec{margin-top:11px;background:var(--green-wash);border-radius:9px;padding:11px 14px;font-size:14.2px;color:var(--green-deep)}
+
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.chartcard svg{width:100%;height:auto;display:block;margin:14px 0 6px}
+.chartdots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+@media(max-width:560px){.chartdots{grid-template-columns:1fr 1fr}}
+.chartdots div{text-align:center;background:var(--cream);border-radius:9px;padding:11px 8px}
+.chartdots b{display:block;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.chartdots span{font-size:12.4px;color:var(--ink-3)}
+
+.startsmall{background:var(--green-wash);border:1.5px solid var(--green-pale);border-radius:var(--r);padding:24px}
+.startsmall .k{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--green-d);margin-bottom:8px}
+.startsmall h3{font-size:21px;margin-bottom:9px}
+.startsmall p{font-size:15.2px;color:var(--ink-2)}
+
+.trace{display:grid;gap:7px}
+.tr{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 17px}
+.tr .a{font-size:16px;font-weight:500}
+.tr .tag{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--cream);border:1px solid var(--line);color:var(--ink-3);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.tr .tag.typed{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tr .q{font-size:13.4px;color:var(--ink-3);margin:4px 0 7px}
+.tr .w{font-size:14.4px;color:var(--green-deep)}
+
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+.gloss div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.gloss b{display:block;font-size:15.5px;margin-bottom:4px}
+.gloss p{font-size:13.8px;color:var(--ink-2)}
+
+.closing{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;margin-top:34px}
+.closing .cost{font-size:clamp(19px,2.6vw,25px);font-weight:700;line-height:1.3;margin-bottom:14px}
+.closing p{color:#D9D9D2;font-size:16px;max-width:66ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ctas .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.ctas .btn.out:hover{background:rgba(255,255,255,.12)}
+.honest{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;color:#AEAEA7;line-height:1.55}
+.repfoot{text-align:center;padding:30px 0 0;font-size:13px;color:var(--ink-3)}
+
+.partnav{position:fixed;top:62px;left:0;right:0;z-index:50;background:rgba(244,244,241,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+.partnav.show{transform:none}
+.partnav .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.partnav .wrap::-webkit-scrollbar{display:none}
+.partnav a{flex:0 0 auto;text-decoration:none;cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;font-weight:700;color:var(--ink-3);padding:7px 13px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.partnav a:hover{color:var(--green-d);background:var(--green-wash)}
+.partnav a.on{background:var(--ink);color:#fff}
+@media print{.partnav{display:none}}
+/* 20 minute walkthrough */
+.walkcta{margin-top:22px;background:rgba(127,178,60,.18);border:1px solid rgba(201,220,181,.45);border-radius:12px;padding:16px 18px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.walkcta b{display:block;color:#fff;font-size:16px}
+.walkcta span{display:block;color:#C7CFBD;font-size:13.8px;margin-top:3px;max-width:62ch}
+.walkrail{position:fixed;top:62px;left:0;right:0;z-index:55;background:var(--ink);color:#fff;transform:translateY(-130%);transition:transform .3s cubic-bezier(.3,.8,.3,1);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+.walkrail.show{transform:none}
+.wr-head{padding:11px 0 8px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.wr-head b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--green-pale)}
+.wr-head span{font-size:13px;color:#AEAEA7}
+.wr-stops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-bottom:9px}
+@media(max-width:900px){.wr-stops{display:flex;overflow-x:auto;scrollbar-width:none}.wr-stops::-webkit-scrollbar{display:none}.wr-s{flex:0 0 165px}}
+.wr-s{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 11px;color:#fff;transition:background .15s,border-color .15s}
+.wr-s:hover{background:rgba(255,255,255,.15)}
+.wr-s i{font-style:normal;font-family:var(--cond);font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--green-pale);display:block}
+.wr-s b{display:block;font-size:13px;font-weight:500;line-height:1.25;margin:2px 0 2px}
+.wr-s em{font-style:normal;font-family:var(--cond);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.wr-s.on{background:var(--green);border-color:var(--green)}
+.wr-s.on i,.wr-s.on em{color:rgba(255,255,255,.85)}
+.wr-foot{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 0 11px;border-top:1px solid rgba(255,255,255,.14);margin-top:2px;padding-top:10px}
+#wrWhy{font-size:13.4px;color:#C9C9C2}
+
+body.walk .partnav,body.walk .toc,body.walk .walkcta{display:none}
+body.walk .part .sec:not(.spine){display:none}
+body.walk .part.nospine{display:none}
+body.walk .part:not(:has(.spine)){display:none}
+body.walk .part .part-head{opacity:.62}
+body.walk .part>.wrap>p.tiny{display:none}
+body.walk .painrow:not(.lead),body.walk .rank:not(.lead){display:none}
+body.walk .rephero{padding-top:150px}
+body.walk .part{padding-top:34px;scroll-margin-top:200px}
+.walknote{display:none}
+body.walk .walknote{display:block;background:var(--cream);border:1px dashed var(--line-2);border-radius:10px;padding:11px 15px;font-size:13.4px;color:var(--ink-3);margin-top:12px}
+
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+@media print{.topbar,.demo-rib,.ctas,.toc{display:none}.rephero{background:#fff;color:#000}.part{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" role="button" tabindex="0" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 32V12c0-3 3.4-4.4 5.4-2.2L15 16l5.6-6.2C22.6 7.6 26 9 26 12v20h-6V19l-5 5.5L10 19v13H4z" fill="#7FB23C"/>
+        <path d="M32.5 8s5.5 7.2 5.5 11a5.5 5.5 0 1 1-11 0c0-3.8 5.5-11 5.5-11z" fill="#fff"/>
+      </svg>
+      <b>milc<span>group</span></b>
+    </a>
+    <span class="tb-phone">Call us 1-800-308-2178</span>
+    <nav><span>Products</span><span>Resources</span><span>Success Stories</span></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="demo-rib" id="ribbon">Demo preview</div>
+
+<script>
+/* =========================================================
+   The Dairy Connection Check — built for Milc Group by Navvai
+   Demo preview. All scoring and money is computed client side
+   from the reader's own answers. Nothing is invented.
+   ========================================================= */
+
+var S = {
+  lane: null,
+  qi: 0,
+  answers: {},          // qid -> {label, typed, score(s)}
+  grid: {},             // rowId -> colIndex
+  gate: null,
+  view: 'home'
+};
+
+var WORK_WEEKS = 48;
+
+/* ---------- shared module catalogue (Milc ONE platform) ---------- */
+var MODULES = {
+  animal: { name:'animal\u2122', desc:'Cow health, treatments, breeding and events recorded once, at the cow, and available to everyone who needs them.' },
+  feed:   { name:'feed\u2122', desc:'Rations built, loads tracked against them, and feed cost followed from the commodity bay to the bunk.' },
+  facility:{name:'facility\u2122', desc:'Parlor and pulsation performance monitored continuously, so a problem shows up as an alert rather than a bad tank.' },
+  people: { name:'people\u2122', desc:'Shift tasks, protocols and team communication in one place instead of a whiteboard and a group chat.' },
+  scale:  { name:'scale\u2122', desc:'Weights and loads captured at the source, so the number nobody has to retype is the number everyone trusts.' },
+  train:  { name:'train trac\u2122', desc:'Onboarding, ongoing training and OSHA, FARM and BQA recordkeeping, with a bilingual video library built for dairy crews.' },
+  one:    { name:'one\u2122', desc:'The platform the modules sit in. It is what turns separate records into one operation you can see end to end.' }
+};
+
+/* =========================================================
+   LANE A — PRODUCER (dairy owner / herd manager / office)
+   ========================================================= */
+
+var PRODUCER = {
+  id:'producer',
+  label:'I run a dairy',
+  who:'Owner, herd manager, feed lead or office manager',
+  blurb:'A short set of questions about how your dairy actually records, checks and shares its numbers today. You get a scored diagnosis, what the gaps cost in your own figures, and a 90 day plan.',
+  reportName:'DAIRY CONNECTION CHECK',
+  currency:'$',
+
+  pillars:[
+    { id:'herd', name:'Herd Records', desc:'Cow health, treatments, breeding and events, and how quickly anyone can get at them.',
+      a1:'A 1 means the herd record lives on paper and in one person\u2019s head, and last month is already gone.',
+      a10:'A 10 means every event is recorded once at the cow and anyone who needs it can pull it in seconds.' },
+    { id:'feed', name:'Feed Accuracy', desc:'Rations, loading accuracy, feed inventory and the cost per cow you are actually paying.',
+      a1:'A 1 means nobody knows whether what the cows ate is what the ration called for.',
+      a10:'A 10 means every load is measured against the ration and the variance is visible the same day.' },
+    { id:'facility', name:'Parlor & Equipment', desc:'Parlor throughput, pulsation, equipment condition and how you find out when it slips.',
+      a1:'A 1 means you find out the parlor had a bad week when the milk cheque arrives.',
+      a10:'A 10 means the parlor tells you it is drifting before the tank does.' },
+    { id:'people', name:'People & Compliance', desc:'Training, onboarding, protocols and whether the records would survive an audit.',
+      a1:'A 1 means training is a conversation nobody wrote down, and an audit would be a scramble.',
+      a10:'A 10 means every person is trained to a written protocol and the record prints in an hour.' }
+  ],
+
+  bands:[
+    { n:'Connected', r:'8 or above', s:'The system holds the operation, not somebody’s memory', d:'The system carries the operation, not the memory of whoever happens to be on shift.' },
+    { n:'Mostly joined up', r:'6 to 8', s:'Broadly trusted, with a few gaps left to close', d:'The information exists and is broadly trusted. The work is closing the last gaps before they cost you.' },
+    { n:'Disconnected', r:'4 to 6', s:'One weak area quietly costing you every month', d:'One weak area is quietly spending money and time every single month, whether or not anyone measures it.' },
+    { n:'Running blind', r:'under 4', s:'Decisions made on numbers nobody could produce', d:'A gap that will surface publicly: at an audit, at a vet check, or in a month of milk you cannot explain.' }
+  ],
+
+  gridQ:{
+    id:'grid',
+    title:'Where does each of these live today?',
+    why:'This is the whole check in one screen. Tap the honest answer for each row, not the tidy one. It scores all four pillars and draws the map of your dairy later in the report.',
+    cols:[
+      { label:'In someone\u2019s head', short:'In a head', score:1.5, colour:'#B0402A' },
+      { label:'Paper or whiteboard', short:'Paper', score:3, colour:'#C08526' },
+      { label:'A spreadsheet', short:'Spreadsheet', score:5, colour:'#D3B441' },
+      { label:'Its own system', short:'Own system', score:6.5, colour:'#8FB86B' },
+      { label:'A system, joined to the rest', short:'Joined up', score:9.5, colour:'#57892A' }
+    ],
+    rows:[
+      { id:'health', label:'Cow health and treatments', pillar:'herd', hurts:'A treatment nobody logged is a treatment that happens twice, or a withhold nobody can prove. It is also the first thing a vet or an auditor asks to see.', good:'Every treatment recorded at the cow, on the spot, and visible to the vet without a phone call.' },
+      { id:'repro',  label:'Breeding and repro records', pillar:'herd', hurts:'Repro is the slowest thing on a dairy to notice and the most expensive to get wrong. A missed heat costs a whole cycle and nobody sees it for weeks.', good:'Every event dated and attached to the cow, so the repro report builds itself instead of being reconstructed.' },
+      { id:'loads',  label:'Daily feed loads and rations', pillar:'feed', hurts:'The ration on paper and the ration in the bunk are two different things until somebody measures the gap. That gap is money, every load, every day.', good:'Every load recorded against the ration it was meant to be, with the variance visible the same day.' },
+      { id:'inv',    label:'Feed and commodity inventory', pillar:'feed', hurts:'Inventory you cannot see is inventory you over order or run out of. Both cost you, and the second one costs the cows.', good:'Commodity on hand tracked against what is being fed, so a shortfall shows up before it is urgent.' },
+      { id:'parlor', label:'Parlor performance and pulsation', pillar:'facility', hurts:'A parlor drifting out of spec does not announce itself. It shows up weeks later as slower turns, higher counts and milk that never arrived.', good:'Parlor and pulsation monitored continuously, so a drift is an alert rather than a bad month.' },
+      { id:'milk',   label:'Milk weights and shipments', pillar:'facility', hurts:'If the weights sit somewhere the rest of the operation cannot see, nobody can connect a bad week to whatever caused it.', good:'Weights captured at source and readable next to the feed and health record for the same days.' },
+      { id:'train',  label:'Employee training records', pillar:'people', hurts:'FARM, OSHA and BQA judge the record, not the training. Good practice with no paperwork reads exactly like no practice at all.', good:'Every person’s training signed off, dated and printable within the hour, without anyone going looking.' },
+      { id:'tasks',  label:'Shift tasks and team messages', pillar:'people', hurts:'When the plan for the day lives on a whiteboard and in a group chat, the version people work to depends on who they last spoke to.', good:'One place where the shift’s tasks and protocols live, in the language the crew actually reads.' }
+    ]
+  },
+
+  questions:[
+    { id:'role', type:'choice', title:'Which seat best describes you?', why:'It sets the lens the whole report is written for. Nothing else changes.',
+      opts:[
+        {label:'Owner or partner'},
+        {label:'Herd manager'},
+        {label:'Feed or nutrition lead'},
+        {label:'Office or compliance manager'},
+        {label:'General manager across sites'}
+      ] },
+
+    { id:'cows', type:'choice', title:'How many cows are you milking?', why:'Every dollar figure later is built on this number and your own feed cost. Give the closest band or type the real figure.',
+      opts:[
+        {label:'Under 500', val:350},
+        {label:'500 to 1,500', val:1000},
+        {label:'1,500 to 3,000', val:2250},
+        {label:'More than 3,000', val:4000}
+      ], numeric:true, numHint:'Or type the exact number of cows in milk.' },
+
+    { id:'GRID' },
+
+    { id:'pull', type:'choice', pillar:'herd', title:'If your vet or nutritionist asked for last month\u2019s numbers today, how long would it take?', why:'Scores Herd Records, and sets the record check in Part 3.',
+      opts:[
+        {label:'Minutes, I would pull it up while they waited', score:9},
+        {label:'Same day, once someone compiles it', score:6},
+        {label:'A few days of digging', score:3.5},
+        {label:'Honestly, we would rebuild it from paper and memory', score:2}
+      ], hurts:'The herd record is what everyone else reads from. When it takes days to assemble, every decision downstream gets made on the version somebody half remembers.', good:'Last month pulled up while the vet is still on the phone.' },
+
+    { id:'load', type:'choice', pillar:'feed', title:'How close is what actually gets loaded to what the ration calls for?', why:'Scores Feed Accuracy, and it is one of the two numbers behind every dollar figure in Part 2.',
+      opts:[
+        {label:'Within 1%, and we measure every load', score:9, lo:0.005, hi:0.01},
+        {label:'Close, but we only spot check', score:6, lo:0.01, hi:0.02},
+        {label:'We do not measure it', score:3, lo:0.02, hi:0.04},
+        {label:'Not sure', score:3, lo:0.02, hi:0.04, flag:'You told us you are not sure, so this report reads it as unmeasured and says so wherever the figure appears.'}
+      ], hurts:'Feed is the biggest line on the dairy. A load consistently off ration is a cost you pay every single day and never see on any invoice.', good:'Every load measured against the ration, with the variance trended rather than guessed at.' },
+
+    { id:'parlor', type:'choice', pillar:'facility', title:'When the parlor is not performing, how do you find out?', why:'Scores Parlor & Equipment, and sets the downtime check in Part 3.',
+      opts:[
+        {label:'An alert, before it ever shows in the tank', score:9},
+        {label:'Someone notices during the shift', score:5.5},
+        {label:'We see it in the tank weights afterwards', score:3.5},
+        {label:'Usually when something breaks', score:2}
+      ], hurts:'By the time a throughput or pulsation problem shows up in tank weights it has been running for days, and the cows have already paid for it.', good:'The parlor tells you it is drifting before the tank does.' },
+
+    { id:'audit', type:'choice', pillar:'people', title:'If a FARM or OSHA auditor walked in tomorrow, could you produce every training record?', why:'Scores People & Compliance, and sets the audit check in Part 3.',
+      opts:[
+        {label:'Yes, printed within the hour', score:9},
+        {label:'Most of it, with some chasing', score:6},
+        {label:'We would be scrambling', score:3},
+        {label:'No, not in any organised form', score:1.5}
+      ], hurts:'An audit is judged on what you can produce on the day. Scrambling is not a defence, and neither is knowing the training happened.', good:'Every record printed within the hour, without anyone chasing a binder.' },
+
+    { id:'hours', type:'choice', title:'How many hours a week does your team spend writing the same number down more than once?', why:'The office hours behind Part 2. The band you tap becomes the low and high end of the range, so we never invent a spread.',
+      opts:[
+        {label:'Under 5 hours', lo:2, hi:5},
+        {label:'5 to 10 hours', lo:5, hi:10},
+        {label:'10 to 20 hours', lo:10, hi:20},
+        {label:'More than 20 hours', lo:20, hi:30}
+      ] },
+
+    { id:'rate', type:'choice', title:'Roughly what does an hour of that time cost you, all in?', why:'Wages plus the overhead on top. It turns the hours above into a dollar figure that is yours, not ours.',
+      opts:[
+        {label:'About $20 an hour', val:20},
+        {label:'About $25 an hour', val:25},
+        {label:'About $32 an hour', val:32},
+        {label:'About $45 an hour', val:45}
+      ], numeric:true, numHint:'Or type your own hourly cost, in dollars.' },
+
+    { id:'feedcost', type:'choice', title:'Roughly what do you spend on feed per cow per day?', why:'With your cow count, this is your annual feed spend. Everything in Part 2 that touches feed is a percentage of your own number.',
+      opts:[
+        {label:'Under $5 a cow a day', val:4.5},
+        {label:'$5 to $7 a cow a day', val:6},
+        {label:'$7 to $9 a cow a day', val:8},
+        {label:'More than $9 a cow a day', val:10}
+      ], numeric:true, numHint:'Or type your own figure, in dollars per cow per day.' },
+
+    { id:'goal', type:'choice', title:'What is the one outcome you most want in the next 12 months?', why:'Quoted at the top of the plan. If a step does not serve this, it does not make the plan.',
+      opts:[
+        {label:'Cut feed cost per hundredweight', fit:'feed'},
+        {label:'Get more milk from the same herd', fit:'facility'},
+        {label:'Stop losing time to paperwork', fit:'herd'},
+        {label:'Pass the next audit without a scramble', fit:'people'},
+        {label:'Hand the operation on in good shape', fit:'herd'}
+      ] }
+  ],
+
+  moves:{
+    herd: { name:'Get the herd record into one place', mods:['animal','one'], speed:7,
+      sr:'a speed of 7 because it starts with the records you already keep, just recorded once instead of three times',
+      wins:'It attacks the record every other decision is made from. The vet, the nutritionist, the breeding plan and the cull list all read from it.' },
+    feed: { name:'Make every load match the ration', mods:['feed','scale'], speed:8,
+      sr:'a speed of 8 because the loads are already being made every day, so measuring them starts immediately',
+      wins:'Feed is the largest line on the operation, so a small accuracy gain here moves more money than a large gain anywhere else.' },
+    facility:{ name:'Watch the parlor, not the tank', mods:['facility'], speed:6,
+      sr:'a speed of 6 because it needs monitoring fitted in the parlor before it can tell you anything',
+      wins:'A parlor that reports itself turns a bad month you explain afterwards into a bad morning you fix.' },
+    people:{ name:'Make the training record audit ready', mods:['train','people'], speed:9,
+      sr:'a speed of 9 because the training library is off the shelf and the record starts the day the first person signs off',
+      wins:'It is the fastest thing on this list to fix and the most expensive one to be caught without.' }
+  },
+
+  checks:{
+    herd:{ kick:'The record check', h:'If someone asked for last month, could you produce it?',
+      p:'The herd record is the one everybody else reads from. When it takes days to assemble, every decision downstream is made on the version somebody half remembers.' },
+    feed:{ kick:'The shrink check', h:'Is the ration the cows eat the ration you paid for?',
+      p:'Feed is the biggest cost on the dairy. A load that is consistently off the ration is a cost you pay every single day and never see on any invoice.' },
+    facility:{ kick:'The downtime check', h:'Does the parlor tell you, or does the tank?',
+      p:'By the time a pulsation or throughput problem shows up in tank weights, it has already been running for days, and the cows have already paid for it.' },
+    people:{ kick:'The audit check', h:'Could you produce every training record tomorrow?',
+      p:'FARM, OSHA and BQA records are judged on whether they exist in writing, not on whether the training happened. Good practice with no record reads exactly like no practice.' }
+  },
+
+  smallStep:{ title:'A two week connection map, on your own records',
+    p:'The smallest version of phase one. Send one month of the records you already keep for your weakest area, and Milc Group returns a map of where that number gets touched, retyped and lost, measured against the figures in Part 2. Nothing installed, nothing committed. Small enough to say yes to this week, real enough to change how next month gets recorded.' },
+
+  ctaLine:'The next step is a working session with Milc Group, not a sales call: your dairy as it runs today on one side of the table, and the connected version on the other. Bring whoever actually keys the numbers in, not just the owner. Bring this report.',
+  ctaBtn:'Book the working session'
+};
+
+/* =========================================================
+   LANE B — ADVISER (nutritionist / vet / consultant / co-op)
+   ========================================================= */
+
+var ADVISER = {
+  id:'adviser',
+  label:'I advise dairies',
+  who:'Nutritionist, vet, herd consultant or co-op field rep',
+  blurb:'A short set of questions about how you get numbers out of the dairies you serve. You get a scored diagnosis, what the chasing costs you in your own figures, and a 90 day plan.',
+  reportName:'ADVISER ACCESS CHECK',
+  currency:'$',
+
+  pillars:[
+    { id:'access', name:'Getting The Data', desc:'Whether the numbers come to you, or you go and fetch them every time.',
+      a1:'A 1 means every visit starts with a treasure hunt through binders and someone else\u2019s spreadsheet.',
+      a10:'A 10 means standing access to the dairy\u2019s live numbers, so the visit starts at the advice.' },
+    { id:'speed', name:'Turnaround', desc:'The time between asking a question and holding an answer you can use.',
+      a1:'A 1 means the answer arrives after the decision has already been made.',
+      a10:'A 10 means you answer the question while you are still on the call.' },
+    { id:'consist', name:'Consistency', desc:'Whether the same number means the same thing across every dairy you serve.',
+      a1:'A 1 means every dairy is a different language and you translate before you can think.',
+      a10:'A 10 means one set of definitions, so your benchmarks across clients actually hold.' },
+    { id:'proof', name:'Proving The Impact', desc:'Whether you can show a client, in their numbers, what your advice earned them.',
+      a1:'A 1 means your value is a matter of trust and memory at renewal time.',
+      a10:'A 10 means a before and after in the client\u2019s own figures, produced on demand.' }
+  ],
+
+  bands:[
+    { n:'Connected', r:'8 or above', s:'The data arrives; your hours go on judgement', d:'You spend your hours on judgement, because the data arrives without being chased.' },
+    { n:'Mostly joined up', r:'6 to 8', s:'Access works, with predictable friction left', d:'Access broadly works. The remaining friction is predictable and worth removing.' },
+    { n:'Disconnected', r:'4 to 6', s:'A real slice of your week goes on collecting', d:'A meaningful slice of your billable week goes on collecting numbers instead of interpreting them.' },
+    { n:'Running blind', r:'under 4', s:'Advising on a picture you assemble by hand', d:'You are advising on a picture assembled by hand, and you cannot prove what your advice changed.' }
+  ],
+
+  gridQ:{
+    id:'grid',
+    title:'For a typical dairy you advise, how do you get each of these?',
+    why:'This is the whole check in one screen. Answer for a typical client, not your best one. It scores all four pillars and draws your access map later in the report.',
+    cols:[
+      { label:'I collect it on site by hand', short:'By hand', score:2, colour:'#B0402A' },
+      { label:'I ask and wait, sometimes days', short:'Ask and wait', score:2.5, colour:'#C08526' },
+      { label:'They email me a spreadsheet', short:'Emailed', score:4.5, colour:'#D3B441' },
+      { label:'I pull it myself from a system', short:'I pull it', score:8, colour:'#8FB86B' },
+      { label:'It is live, I can see it any time', short:'Live', score:9.5, colour:'#57892A' }
+    ],
+    rows:[
+      { id:'rations', label:'Feed loads and rations as fed', pillar:'access', hurts:'Advising on the ration you designed rather than the ration that was fed is advising on a document, not a dairy.', good:'As fed loads visible to you directly, so the conversation starts from what actually happened.' },
+      { id:'health',  label:'Herd health and treatment events', pillar:'access', hurts:'Health events are the evidence behind half your recommendations. Collected by hand, they arrive late and incomplete.', good:'Treatment and health events readable the moment they are recorded, without asking for them.' },
+      { id:'prod',    label:'Milk production by pen or group', pillar:'speed', hurts:'Production by pen is how you tell whether a change worked. Waiting on it turns a two week feedback loop into a two month one.', good:'Pen level production on tap, so a change can be judged while it still matters.' },
+      { id:'parlor',  label:'Parlor performance', pillar:'speed', hurts:'Parlor problems get blamed on the ration more often than any other cause. Without the parlor data you cannot rule it out.', good:'Parlor performance visible alongside production, so cause and effect can be told apart.' },
+      { id:'trend',   label:'Historical trends over months', pillar:'consist', hurts:'Without history you are advising on a snapshot. Seasonality, drift and slow decline all look like noise in a single month.', good:'Months of history in one view, so a trend is obvious rather than argued about.' },
+      { id:'prot',    label:'Protocol and training compliance', pillar:'consist', hurts:'A protocol that is not being followed looks exactly like a protocol that does not work. You end up changing the advice instead of the execution.', good:'Protocol compliance visible, so you know whether to change the plan or the training.' },
+      { id:'ba',      label:'Before and after on a change you recommended', pillar:'proof', hurts:'Without a baseline captured before the change, the result is a story rather than a number, and stories do not survive a cost review.', good:'A baseline captured before every recommendation, so the after has something to be measured against.' },
+      { id:'value',   label:'The client\u2019s own view of what your advice earned', pillar:'proof', hurts:'If the client cannot see the value in their own numbers, your fee gets judged on how the last conversation felt.', good:'The client seeing the return in their own figures, without you having to argue for it.' }
+    ]
+  },
+
+  questions:[
+    { id:'role', type:'choice', title:'Which best describes your work?', why:'It sets the lens the whole report is written for. Nothing else changes.',
+      opts:[
+        {label:'Dairy nutritionist'},
+        {label:'Veterinarian'},
+        {label:'Herd or management consultant'},
+        {label:'Co-op or processor field rep'},
+        {label:'Feed or equipment company technical rep'}
+      ] },
+
+    { id:'clients', type:'choice', title:'How many dairies do you work with?', why:'It sets the scale of everything the report says about repetition and consistency.',
+      opts:[
+        {label:'Under 10', val:6},
+        {label:'10 to 25', val:17},
+        {label:'25 to 50', val:37},
+        {label:'More than 50', val:65}
+      ], numeric:true, numHint:'Or type the number of dairies you currently serve.' },
+
+    { id:'GRID' },
+
+    { id:'visit', type:'choice', pillar:'access', title:'How much of a typical visit goes on gathering numbers rather than advising?', why:'Scores Getting The Data, and sets the access check in Part 3.',
+      opts:[
+        {label:'Almost none, it is ready before I arrive', score:9},
+        {label:'About a quarter of it', score:6},
+        {label:'About half of it', score:3.5},
+        {label:'More than half of it', score:2}
+      ], hurts:'Time spent gathering is time not spent advising, and it is invisible work: it never appears on an invoice or in your diary.', good:'Arriving with the numbers already read, so the whole visit is judgement.' },
+
+    { id:'turn', type:'choice', pillar:'speed', title:'From asking a dairy a question to holding a usable answer:', why:'Scores Turnaround, and sets the timing check in Part 3.',
+      opts:[
+        {label:'Immediately, I look it up myself', score:9.5},
+        {label:'Same day', score:7},
+        {label:'A few days', score:4},
+        {label:'A week or more, if at all', score:2}
+      ], hurts:'A dairy makes feeding and treatment calls daily. An answer that lands next week is a report, not advice.', good:'The answer available while the question is still open.' },
+
+    { id:'defs', type:'choice', pillar:'consist', title:'Across your dairies, does the same number mean the same thing?', why:'Scores Consistency, and sets the benchmark check in Part 3.',
+      opts:[
+        {label:'Yes, same definitions everywhere', score:9},
+        {label:'Mostly, with some translation', score:6},
+        {label:'Every dairy is different', score:3},
+        {label:'I rebuild each one from scratch', score:2}
+      ], hurts:'Cross client benchmarking is the one thing you can do that nobody inside a single dairy can. It only works if the definitions match.', good:'One set of definitions across your book, so a benchmark holds up when it is challenged.' },
+
+    { id:'roi', type:'choice', pillar:'proof', title:'Can you show a client what your last recommendation actually earned them?', why:'Scores Proving The Impact, and sets the renewal check in Part 3.',
+      opts:[
+        {label:'Yes, in their own numbers, on demand', score:9.5},
+        {label:'Roughly, from memory and a spreadsheet', score:5},
+        {label:'Not really, they take my word for it', score:2.5}
+      ], hurts:'When budgets get reviewed, the adviser who can show the before and after in the client’s own figures is the one who is not being reviewed.', good:'Value evidenced in the client’s numbers, on demand.' },
+
+    { id:'hours', type:'choice', title:'How many hours a week go on chasing, cleaning and re-keying client data?', why:'The hours behind Part 2. The band you tap becomes the low and high end of the range, so we never invent a spread.',
+      opts:[
+        {label:'Under 3 hours', lo:1, hi:3},
+        {label:'3 to 6 hours', lo:3, hi:6},
+        {label:'6 to 12 hours', lo:6, hi:12},
+        {label:'More than 12 hours', lo:12, hi:18}
+      ] },
+
+    { id:'rate', type:'choice', title:'Roughly what is an hour of your time worth?', why:'Your billable or opportunity rate. It turns the hours above into a figure that is yours, not ours.',
+      opts:[
+        {label:'About $75 an hour', val:75},
+        {label:'About $110 an hour', val:110},
+        {label:'About $150 an hour', val:150},
+        {label:'About $200 an hour', val:200}
+      ], numeric:true, numHint:'Or type your own hourly value, in dollars.' },
+
+    { id:'goal', type:'choice', title:'What is the one outcome you most want in the next 12 months?', why:'Quoted at the top of the plan. If a step does not serve this, it does not make the plan.',
+      opts:[
+        {label:'Take on more dairies without more hours', fit:'access'},
+        {label:'Answer client questions the same day', fit:'speed'},
+        {label:'Benchmark my clients against each other', fit:'consist'},
+        {label:'Prove my value at renewal', fit:'proof'},
+        {label:'Spend visits advising, not collecting', fit:'access'}
+      ] }
+  ],
+
+  moves:{
+    access:{ name:'Get standing access instead of asking', mods:['one','animal'], speed:8,
+      sr:'a speed of 8 because it is a permission on an account the dairy already has, not a new system for them to adopt',
+      wins:'Every other improvement on this list depends on the numbers arriving without you asking for them.' },
+    speed:{ name:'Make the answer live, not requested', mods:['facility','animal'], speed:6,
+      sr:'a speed of 6 because it depends on the dairy capturing parlor and production data continuously first',
+      wins:'Advice given on the day is acted on. Advice given a week later is filed.' },
+    consist:{ name:'One definition across every dairy you advise', mods:['one','feed'], speed:7,
+      sr:'a speed of 7 because it is agreement and setup rather than new equipment',
+      wins:'Without shared definitions your cross client benchmarks are opinion. With them, they are your strongest selling tool.' },
+    proof:{ name:'Show the before and after in their own numbers', mods:['one','feed'], speed:7,
+      sr:'a speed of 7 because it needs a baseline captured before the next change you recommend',
+      wins:'It converts a relationship built on trust into a relationship built on evidence, which is the one that survives a cost review.' }
+  },
+
+  checks:{
+    access:{ kick:'The access check', h:'Do the numbers come to you, or do you fetch them?',
+      p:'Fetching is invisible work. It does not appear on an invoice and it does not appear in your diary, but it comes out of the hours you had for advising.' },
+    speed:{ kick:'The timing check', h:'Does your answer arrive before the decision?',
+      p:'A dairy makes feeding and treatment calls daily. An answer that lands next week is a report, not advice.' },
+    consist:{ kick:'The benchmark check', h:'Do your numbers compare across clients?',
+      p:'Cross client benchmarking is the thing an adviser can do that nobody inside a single dairy can. It only works if the definitions match.' },
+    proof:{ kick:'The renewal check', h:'Can you prove what your advice changed?',
+      p:'When budgets are reviewed, the adviser who can show the before and after in the client\u2019s own figures is the one who is not being reviewed.' }
+  },
+
+  smallStep:{ title:'A two week access pilot, with one client dairy',
+    p:'The smallest version of phase one. Pick one dairy, set up standing access to their numbers, and run one month of your normal advice off it instead of off email. Milc Group returns what changed in your turnaround time, measured against the figures in Part 2. One client, two weeks, nothing committed across the rest of your book.' },
+
+  ctaLine:'The next step is a working session with Milc Group, not a sales call: how you get data today on one side of the table, and standing access on the other. Bring one client dairy in mind. Bring this report.',
+  ctaBtn:'Book the working session'
+};
+
+var LANES = { producer:PRODUCER, adviser:ADVISER };
+
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function money(n){
+  n = Math.round(n);
+  if(n>=1000) n = Math.round(n/100)*100;
+  return '$'+n.toLocaleString('en-US');
+}
+function pct(x){ return (x*100).toFixed((x*100) % 1 === 0 ? 0 : 1)+'%'; }
+function r1(n){ return Math.round(n*10)/10; }
+function num(n){ return Math.round(n).toLocaleString('en-US'); }
+
+/* reveal on scroll */
+var _io=null;
+function armReveal(){
+  if(_io) _io.disconnect();
+  if(!('IntersectionObserver' in window)){ $$('.reveal').forEach(function(e){e.classList.add('in');}); return; }
+  _io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); _io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.04});
+  $$('.reveal').forEach(function(el){ _io.observe(el); });
+}
+
+/* =========================================================
+   SCORING ENGINE
+   ========================================================= */
+function shortQ(t){
+  t = t.replace(/\?$/,'');
+  if(t.length>60) t = t.slice(0,57)+'\u2026';
+  return t;
+}
+function pillarRows(L){
+  var out={};
+  L.pillars.forEach(function(p){ out[p.id]=[]; });
+  L.gridQ.rows.forEach(function(row){
+    var ci = S.grid[row.id];
+    if(ci==null) return;
+    var col = L.gridQ.cols[ci];
+    out[row.pillar].push({ label:row.label, answer:col.label, score:col.score, qid:'grid:'+row.id, colour:col.colour,
+      qtext:'where \u201c'+row.label.toLowerCase()+'\u201d lives today', hurts:row.hurts, good:row.good });
+  });
+  L.questions.forEach(function(q){
+    if(!q.pillar) return;
+    var a = S.answers[q.id];
+    if(!a || a.score==null) return;
+    out[q.pillar].push({ label:shortQ(q.title), answer:a.label, score:a.score, qid:q.id, qtext:q.title, hurts:q.hurts, good:q.good });
+  });
+  return out;
+}
+function pillarScores(L){
+  var rows = pillarRows(L), out={};
+  L.pillars.forEach(function(p){
+    var rs = rows[p.id];
+    var s = rs.length ? rs.reduce(function(a,b){return a+b.score;},0)/rs.length : 5;
+    out[p.id] = Math.round(s*10)/10;
+  });
+  return out;
+}
+function weakest(L,ps){
+  var w=null;
+  L.pillars.forEach(function(p){ if(w===null || ps[p.id] < ps[w]) w=p.id; });
+  return w;
+}
+function bandFor(score){
+  if(score>=8) return 0;
+  if(score>=6) return 1;
+  if(score>=4) return 2;
+  return 3;
+}
+function pillarName(L,id){ var p=null; L.pillars.forEach(function(x){if(x.id===id)p=x;}); return p?p.name:id; }
+function pillarObj(L,id){ var p=null; L.pillars.forEach(function(x){if(x.id===id)p=x;}); return p; }
+
+var TYPICAL = 6.0;
+
+function optOf(qid){ var a=S.answers[qid]; return a? a.opt : null; }
+function valOf(qid){
+  var a=S.answers[qid];
+  if(!a) return null;
+  if(a.numeric!=null) return a.numeric;
+  return a.opt && a.opt.val!=null ? a.opt.val : null;
+}
+
+function computeCost(L){
+  var lines=[], stats=[], low=0, high=0, notes=[];
+  if(L.id==='producer'){
+    var cows=valOf('cows')||0, fc=valOf('feedcost')||0;
+    var annualFeed = cows*fc*365;
+    var lo=optOf('load'), hoursOpt=optOf('hours'), rate=valOf('rate')||0;
+    var hLo=hoursOpt?hoursOpt.lo:0, hHi=hoursOpt?hoursOpt.hi:0;
+    var feedLow = annualFeed*(lo?lo.lo:0), feedHigh = annualFeed*(lo?lo.hi:0);
+    var admLow = hLo*rate*WORK_WEEKS, admHigh = hHi*rate*WORK_WEEKS;
+    low = feedLow+admLow; high = feedHigh+admHigh;
+
+    lines.push({q:'How many cows are you milking?', a:S.answers['cows'].label, read:num(cows)+' cows in milk'});
+    lines.push({q:'Roughly what do you spend on feed per cow per day?', a:S.answers['feedcost'].label, read:'$'+fc+' per cow per day'});
+    lines.push({eq:'Your annual feed spend: '+num(cows)+' cows \u00d7 $'+fc+' \u00d7 365 days = '+money(annualFeed)});
+    lines.push({q:'How close is what actually gets loaded to what the ration calls for?', a:S.answers['load'].label, read:'read as '+pct(lo.lo)+' to '+pct(lo.hi)+' of your feed spend at risk'});
+    lines.push({eq:'Feed accuracy, low end: '+money(annualFeed)+' \u00d7 '+pct(lo.lo)+' = '+money(feedLow)});
+    lines.push({eq:'Feed accuracy, high end: '+money(annualFeed)+' \u00d7 '+pct(lo.hi)+' = '+money(feedHigh)});
+    lines.push({q:'How many hours a week does your team spend writing the same number down more than once?', a:S.answers['hours'].label, read:'read as '+hLo+' to '+hHi+' hours a week'});
+    lines.push({q:'Roughly what does an hour of that time cost you, all in?', a:S.answers['rate'].label, read:'$'+rate+' an hour, all in'});
+    lines.push({eq:'Double entry, low end: '+hLo+' hrs \u00d7 $'+rate+' \u00d7 '+WORK_WEEKS+' working weeks = '+money(admLow)});
+    lines.push({eq:'Double entry, high end: '+hHi+' hrs \u00d7 $'+rate+' \u00d7 '+WORK_WEEKS+' working weeks = '+money(admHigh)});
+    if(lo.flag) notes.push(lo.flag);
+
+    stats=[
+      {t:'Your annual feed spend', v:money(annualFeed), d:'Your cow count \u00d7 your cost per cow per day \u00d7 365. This is context for the percentage above, not part of the total.'},
+      {t:'Per month it continues', v:money(((low+high)/2)/12), d:'The midpoint of your range, divided by twelve. Every month nothing changes spends it again.'},
+      {t:'Midpoint used in Part 5', v:money((low+high)/2), d:'The middle of your range. The trajectory chart in Part 5 starts from this number.'}
+    ];
+  } else {
+    var hOpt=optOf('hours'), rt=valOf('rate')||0, cl=valOf('clients')||1;
+    var lLo=hOpt?hOpt.lo:0, lHi=hOpt?hOpt.hi:0;
+    low = lLo*rt*WORK_WEEKS; high = lHi*rt*WORK_WEEKS;
+    lines.push({q:'How many hours a week go on chasing, cleaning and re-keying client data?', a:S.answers['hours'].label, read:'read as '+lLo+' to '+lHi+' hours a week'});
+    lines.push({q:'Roughly what is an hour of your time worth?', a:S.answers['rate'].label, read:'$'+rt+' an hour'});
+    lines.push({eq:'Low end: '+lLo+' hrs \u00d7 $'+rt+' \u00d7 '+WORK_WEEKS+' working weeks = '+money(low)});
+    lines.push({eq:'High end: '+lHi+' hrs \u00d7 $'+rt+' \u00d7 '+WORK_WEEKS+' working weeks = '+money(high)});
+    lines.push({q:'How many dairies do you work with?', a:S.answers['clients'].label, read:num(cl)+' dairies, used for the per client figure only'});
+    stats=[
+      {t:'Per dairy you serve', v:money(((low+high)/2)/cl), d:'The midpoint spread across the '+num(cl)+' dairies you told us about. Roughly what the chasing costs you per client, per year.'},
+      {t:'Per month it continues', v:money(((low+high)/2)/12), d:'The midpoint of your range, divided by twelve. Every month nothing changes spends it again.'},
+      {t:'Midpoint used in Part 5', v:money((low+high)/2), d:'The middle of your range. The trajectory chart in Part 5 starts from this number.'}
+    ];
+  }
+  return { lines:lines, low:low, high:high, mid:(low+high)/2, stats:stats, notes:notes };
+}
+
+function ranking(L,ps){
+  var goal = S.answers['goal'];
+  var fitTarget = goal && goal.opt ? goal.opt.fit : null;
+  var items = L.pillars.map(function(p){
+    var mv = L.moves[p.id];
+    var impact = 11 - ps[p.id];
+    var others = L.pillars.filter(function(x){return x.id!==p.id;}).map(function(x){return ps[x.id];});
+    var readiness = others.reduce(function(a,b){return a+b;},0)/others.length;
+    var fit = (fitTarget===p.id) ? 9 : 6;
+    var score = impact*0.35 + readiness*0.25 + mv.speed*0.20 + fit*0.20;
+    return { pid:p.id, move:mv, impact:r1(impact), readiness:r1(readiness), speed:mv.speed, fit:fit, score:r1(score), pscore:ps[p.id] };
+  });
+  items.sort(function(a,b){ return b.score-a.score || a.pscore-b.pscore; });
+  return items;
+}
+function rankBand(s){
+  if(s>=8) return 'Exceptional fit';
+  if(s>=6.5) return 'Strong candidate';
+  if(s>=5) return 'Viable with preparation';
+  return 'Not yet';
+}
+
+function register(L,ps){
+  var rows = pillarRows(L), out=[];
+  L.pillars.forEach(function(p){
+    rows[p.id].forEach(function(r){
+      if(r.score < 6.5){
+        out.push({ pid:p.id, pname:p.name, label:r.label, answer:r.answer, score:r.score, qtext:r.qtext,
+                   hurts:r.hurts, good:r.good, sev: r.score<4 ? 'h':'m', move:L.moves[p.id] });
+      }
+    });
+  });
+  out.sort(function(a,b){ return a.score-b.score; });
+  return out;
+}
+
+function allRows(L){
+  var rows = pillarRows(L), all=[];
+  L.pillars.forEach(function(p){ rows[p.id].forEach(function(r){
+    all.push({pid:p.id,pname:p.name,label:r.label,answer:r.answer,score:r.score,qtext:r.qtext,hurts:r.hurts,good:r.good,move:L.moves[p.id]});
+  }); });
+  all.sort(function(a,b){ return a.score-b.score; });
+  return all;
+}
+function lowestRows(L,n){ return allRows(L).slice(0,n); }
+function blindSpot(L){
+  var all=allRows(L);
+  return { a:all[0], b:all[1], soft:(all[0].score>=7) };
+}
+
+
+/* =========================================================
+   HOME
+   ========================================================= */
+var HERO_NODES = [
+  { id:'animal', label:'Herd',      x:265, y:56  },
+  { id:'feed',   label:'Feed',      x:455, y:124 },
+  { id:'facility',label:'Parlor',   x:455, y:266 },
+  { id:'people', label:'Team',      x:265, y:334 },
+  { id:'train',  label:'Training',  x:75,  y:266 },
+  { id:'scale',  label:'Weights',   x:75,  y:124 }
+];
+
+function heroSky(){
+  return ''
+  +'<svg class="hero-sky" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  +'<defs>'
+  +'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+  +'<stop offset="0%" stop-color="#2F3A3D"/><stop offset="34%" stop-color="#6E7566"/>'
+  +'<stop offset="58%" stop-color="#C8B189"/><stop offset="72%" stop-color="#EFCB92"/>'
+  +'<stop offset="84%" stop-color="#D9CBA6"/><stop offset="100%" stop-color="#8E8C6E"/></linearGradient>'
+  +'<radialGradient id="sunglow"><stop offset="0%" stop-color="#FFF0CC" stop-opacity=".95"/>'
+  +'<stop offset="45%" stop-color="#F6D091" stop-opacity=".42"/><stop offset="100%" stop-color="#F6D091" stop-opacity="0"/></radialGradient>'
+  +'<linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0">'
+  +'<stop offset="0%" stop-color="#14170F" stop-opacity=".84"/><stop offset="52%" stop-color="#14170F" stop-opacity=".42"/>'
+  +'<stop offset="100%" stop-color="#14170F" stop-opacity=".18"/></linearGradient>'
+  +'<linearGradient id="scrimv" x1="0" y1="0" x2="0" y2="1">'
+  +'<stop offset="0%" stop-color="#14170F" stop-opacity=".55"/><stop offset="40%" stop-color="#14170F" stop-opacity="0"/>'
+  +'<stop offset="100%" stop-color="#14170F" stop-opacity=".55"/></linearGradient>'
+  +'</defs>'
+  +'<rect width="1440" height="800" fill="url(#sky)"/>'
+  +'<g id="pl-sun"><circle cx="1010" cy="470" r="300" fill="url(#sunglow)"/>'
+  +'<circle cx="1010" cy="472" r="46" fill="#FFE7B4" opacity=".85"/></g>'
+  /* far hills */
+  +'<g id="pl-far" opacity=".55">'
+  +'<path d="M0 470 L180 442 L340 462 L520 430 L700 452 L900 424 L1120 450 L1300 432 L1440 448 L1440 520 L0 520Z" fill="#6B7358"/>'
+  +'</g>'
+  /* mid: freestall barns */
+  +'<g id="pl-mid">'
+  +'<path d="M-40 560 L1480 560 L1480 800 L-40 800Z" fill="#3E452F"/>'
+  +'<g fill="#4A5238">'
+  +'<path d="M120 470 L640 452 L700 500 L150 522Z"/><path d="M120 470 L150 522 L150 566 L120 560Z"/>'
+  +'<path d="M700 440 L1200 424 L1268 470 L740 490Z"/><path d="M700 440 L740 490 L740 534 L700 528Z"/>'
+  +'<path d="M-40 508 L300 496 L346 536 L-40 552Z"/>'
+  +'</g>'
+  +'<g fill="#39402C">'
+  +'<rect x="1268" y="384" width="34" height="150" rx="6"/><ellipse cx="1285" cy="384" rx="17" ry="13"/>'
+  +'<rect x="1312" y="396" width="34" height="138" rx="6"/><ellipse cx="1329" cy="396" rx="17" ry="13"/>'
+  +'<rect x="60" y="424" width="26" height="112" rx="5"/><ellipse cx="73" cy="424" rx="13" ry="10"/>'
+  +'</g>'
+  /* palms */
+  +'<g fill="#333A28">'
+  +'<path d="M980 520 l6 -110 l7 0 l6 110z"/>'
+  +'<path d="M986 408 c-30 -26 -62 -30 -78 -20 c26 -2 56 10 78 20zM986 408 c28 -28 62 -34 80 -24 c-28 0 -58 12 -80 24zM986 408 c-14 -32 -8 -62 6 -74 c-6 24 -4 52 -6 74zM986 408 c22 -22 54 -24 68 -12 c-24 -4 -50 4 -68 12z"/>'
+  +'<path d="M1088 528 l5 -92 l6 0 l5 92z"/>'
+  +'<path d="M1093 442 c-26 -22 -52 -26 -66 -17 c22 -2 47 8 66 17zM1093 442 c24 -24 52 -29 68 -20 c-24 0 -49 10 -68 20zM1093 442 c-12 -27 -7 -52 5 -63 c-5 21 -3 45 -5 63z"/>'
+  +'</g>'
+  +'</g>'
+  +'<rect width="1440" height="800" fill="url(#scrimv)"/>'
+  +'<rect width="1440" height="800" fill="url(#scrim)"/>'
+  +'</svg>';
+}
+
+function connectMapSVG(){
+  var s='<svg id="cmap" viewBox="0 0 530 400" role="img" aria-label="Interactive map of a dairy operation. Move your cursor over each area to connect it.">';
+  s+='<defs><radialGradient id="hubg"><stop offset="0%" stop-color="#7FB23C"/><stop offset="100%" stop-color="#3E6A1B"/></radialGradient></defs>';
+  HERO_NODES.forEach(function(n){
+    s+='<line class="cline" id="ln-'+n.id+'" x1="265" y1="196" x2="'+n.x+'" y2="'+n.y+'"/>';
+  });
+  s+='<g id="hub"><circle cx="265" cy="196" r="47" fill="url(#hubg)" opacity=".18"/>'
+   + '<circle id="hubring" cx="265" cy="196" r="38" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>'
+   + '<circle id="hubc" cx="265" cy="196" r="30" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>'
+   + '<text x="265" y="201" text-anchor="middle" fill="#fff" font-family="Roboto,sans-serif" font-size="16" font-weight="700">one\u2122</text></g>';
+  HERO_NODES.forEach(function(n){
+    s+='<g class="cnode" id="nd-'+n.id+'" data-id="'+n.id+'">'
+     + '<circle class="cnode-ring" cx="'+n.x+'" cy="'+n.y+'" r="21" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>'
+     + '<circle class="cnode-dot" cx="'+n.x+'" cy="'+n.y+'" r="5" fill="rgba(255,255,255,.45)"/>'
+     + '<text class="cnode-txt" x="'+n.x+'" y="'+(n.y+38)+'" text-anchor="middle">'+n.label+'</text></g>';
+  });
+  s+='</svg>';
+  return s;
+}
+
+function renderHome(){
+  S.view='home';
+  var el=$('#app');
+  el.innerHTML=''
+  +'<section class="hero">'+heroSky()
+  +'<div class="hero-inner wrap">'
+    +'<div>'
+      +'<div class="eyebrow">A free check from Milc Group</div>'
+      +'<h1>Is your dairy actually <em>connected?</em></h1>'
+      +'<p class="hero-sub">Most dairies are not short of numbers. They are short of one place to see them. This check finds where your numbers get written twice, lost, or never written at all, then prices the gap in your own figures.</p>'
+      +'<ul class="ticks">'
+        +'<li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.4 6 12.4 14 3.6" stroke="#57892A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tapped answers throughout, about four minutes</li>'
+        +'<li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.4 6 12.4 14 3.6" stroke="#57892A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A six part report with every number\u2019s working shown</li>'
+        +'<li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.4 6 12.4 14 3.6" stroke="#57892A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No prices, no pitch, and an honest verdict either way</li>'
+      +'</ul>'
+      +'<button class="btn" onclick="jump(\'start\')">Start the check <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    +'</div>'
+    +'<div class="cmap-shell">'
+      +'<div class="cmap-card">'
+        +'<div class="cmap-head"><span class="lbl">Your dairy, joined up</span><span class="cmap-count" id="cmapCount">0 of 6 connected</span></div>'
+        + connectMapSVG()
+        +'<div class="cmap-hint" id="cmapHint">Move your cursor across the six areas to connect them</div>'
+      +'</div>'
+    +'</div>'
+  +'</div></section>'
+
+  +'<section class="band pale" id="start"><div class="wrap">'
+    +'<div class="whatis home"><b>What a connection check is, in one line.</b> Milc Group\u2019s one\u2122 platform connects a dairy operation so every number lives in one place. This check scores what you have today: how joined up your records already are, what the gaps cost you a year in your own figures, and which module closes each one. It is free, it is not an install, and it commits you to nothing.</div>'
+    +'<div class="kicker">Pick your seat</div>'
+    +'<h2>Two versions of this check</h2>'
+    +'<p class="lede">They ask different questions and produce different reports, because a dairy owner and the nutritionist who visits them have completely different problems with the same numbers.</p>'
+    +'<div class="lanes">'
+      + laneCard('producer') + laneCard('adviser')
+    +'</div>'
+  +'</div></section>'
+
+  +'<section class="band"><div class="wrap">'
+    +'<div class="kicker">What you get back</div>'
+    +'<h2>Six parts, in plain English</h2>'
+    +'<p class="lede">Every score states its scale, every dollar figure shows its arithmetic, and Part 6 traces each answer to what it changed. Nothing you tap is decorative.</p>'
+    +'<div class="six">'
+      +sixCard('Part 1','The diagnosis','Four areas scored 1 to 10 from your answers, and a map of where your numbers actually live.')
+      +sixCard('Part 2','The cost','What the gaps cost a year, computed only from figures you supply, with the sums printed.')
+      +sixCard('Part 3','The exposure','The risk you did not name yourself, and one check on each of your four areas.')
+      +sixCard('Part 4','The fix map','Every gap matched to the Milc Group module that closes it, then where to start.')
+      +sixCard('Part 5','The plan','Ninety days in three phases, each with a named owner, sequenced around your own goal.')
+      +sixCard('Part 6','The receipts','Every answer, and what it changed, so you can check the working.')
+    +'</div>'
+    +'<div class="strip">'
+      +'<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="#57892A" stroke-width="1.6"/><path d="M8 4.4V8l2.4 1.6" stroke="#57892A" stroke-width="1.6" stroke-linecap="round"/></svg>About four minutes</span>'
+      +'<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.6" y="6.6" width="10.8" height="7" rx="1.6" stroke="#57892A" stroke-width="1.6"/><path d="M5.4 6.6V4.8a2.6 2.6 0 0 1 5.2 0v1.8" stroke="#57892A" stroke-width="1.6"/></svg>Your figures stay yours</span>'
+      +'<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.8 14 4.4v4c0 3.4-2.6 5.4-6 5.8-3.4-.4-6-2.4-6-5.8v-4L8 1.8Z" stroke="#57892A" stroke-width="1.6" stroke-linejoin="round"/></svg>No prices for Milc Group work appear anywhere</span>'
+    +'</div>'
+  +'</div></section>';
+
+  wireHero();
+  armReveal();
+  window.scrollTo(0,0);
+}
+
+function laneCard(id){
+  var L=LANES[id];
+  return '<button class="lane" onclick="startLane(\''+id+'\')">'
+    +'<span class="tag">'+L.questions.length+' questions</span>'
+    +'<div class="ic">'+(id==='producer'
+      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7" stroke="#3E6A1B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9h13v-9" stroke="#3E6A1B" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" stroke="#3E6A1B" stroke-width="1.9" stroke-linejoin="round"/></svg>'
+      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#3E6A1B" stroke-width="1.9"/><path d="M3.2 19.4c.5-3.2 3-5 5.8-5s5.3 1.8 5.8 5" stroke="#3E6A1B" stroke-width="1.9" stroke-linecap="round"/><path d="M16.6 6.6a3 3 0 0 1 0 5.4M18.4 4.4a5.8 5.8 0 0 1 0 9.8" stroke="#3E6A1B" stroke-width="1.9" stroke-linecap="round"/></svg>')
+    +'</div>'
+    +'<h3>'+L.label+'</h3>'
+    +'<p><b>'+L.who+'</b></p>'
+    +'<p>'+L.blurb+'</p>'
+    +'<span class="go">Start this version <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="#3E6A1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+  +'</button>';
+}
+function sixCard(p,t,d){
+  return '<div><b>'+p+'</b><h4>'+t+'</h4><p>'+d+'</p></div>';
+}
+
+/* --- hero interaction --- */
+function wireHero(){
+  var svg=$('#cmap'); if(!svg) return;
+  var connected={}, count=0, lastMove=Date.now(), done=false;
+  var hero=$('.hero'), sun=$('#pl-sun'), far=$('#pl-far'), mid=$('#pl-mid');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function connect(id){
+    if(connected[id]) return;
+    connected[id]=true; count++;
+    var g=$('#nd-'+id), ln=$('#ln-'+id);
+    if(g){ g.classList.add('on');
+      var ring=g.querySelector('.cnode-ring'), dot=g.querySelector('.cnode-dot');
+      ring.setAttribute('fill','rgba(127,178,60,.28)'); ring.setAttribute('stroke','#C9DCB5'); ring.setAttribute('stroke-width','2');
+      dot.setAttribute('fill','#C9DCB5'); dot.setAttribute('r','6');
+      if(!reduce && ring.animate){
+        ring.animate([{transform:'scale(1)'},{transform:'scale(1.22)'},{transform:'scale(1)'}],
+          {duration:520,easing:'ease-out'});
+      }
+    }
+    if(ln){ ln.classList.add('on');
+      if(!reduce && ln.animate){ var len=ln.getTotalLength ? ln.getTotalLength() : 160;
+        ln.style.strokeDasharray=len; ln.style.strokeDashoffset=len;
+        ln.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:520,easing:'cubic-bezier(.3,.8,.3,1)',fill:'forwards'});
+        setTimeout(function(){ ln.style.strokeDasharray='none'; ln.style.strokeDashoffset='0'; },540);
+      }
+    }
+    var c=$('#cmapCount'); if(c){ c.textContent=count+' of 6 connected'; if(count===6) c.classList.add('done'); }
+    var hint=$('#cmapHint');
+    if(count===6 && !done){
+      done=true;
+      if(hint){ hint.textContent='That is what one\u2122 does. Now find out where yours stands.'; hint.classList.add('done'); }
+      var hc=$('#hubc'), hr=$('#hubring');
+      if(hc){ hc.setAttribute('fill','rgba(127,178,60,.45)'); hc.setAttribute('stroke','#C9DCB5'); }
+      if(hr && !reduce && hr.animate){ hr.animate([{r:38,opacity:.6},{r:58,opacity:0}],{duration:1400,iterations:3,easing:'ease-out'}); }
+    } else if(hint && count>0 && count<6){
+      hint.textContent = (6-count)+' still on their own';
+    }
+  }
+
+  function nearestFrom(clientX,clientY){
+    var box=svg.getBoundingClientRect();
+    var sx=530/box.width, sy=400/box.height;
+    var vx=(clientX-box.left)*sx, vy=(clientY-box.top)*sy;
+    HERO_NODES.forEach(function(n){
+      var d=Math.sqrt(Math.pow(vx-n.x,2)+Math.pow(vy-n.y,2));
+      if(d<52) connect(n.id);
+    });
+  }
+  svg.addEventListener('pointermove',function(e){ lastMove=Date.now(); nearestFrom(e.clientX,e.clientY); });
+  svg.addEventListener('pointerdown',function(e){ lastMove=Date.now(); nearestFrom(e.clientX,e.clientY); });
+  $$('.cnode',svg).forEach(function(g){
+    g.addEventListener('click',function(){ connect(g.getAttribute('data-id')); });
+  });
+
+  /* never sits dead: auto connects if untouched */
+  var auto=setInterval(function(){
+    if(count>=6){ clearInterval(auto); return; }
+    if(Date.now()-lastMove > 2600){
+      var left=HERO_NODES.filter(function(n){return !connected[n.id];});
+      if(left.length) connect(left[0].id);
+    }
+  },1300);
+
+  /* parallax */
+  if(!reduce && hero){
+    hero.addEventListener('pointermove',function(e){
+      var b=hero.getBoundingClientRect();
+      var dx=(e.clientX-b.left)/b.width-0.5, dy=(e.clientY-b.top)/b.height-0.5;
+      if(sun) sun.setAttribute('transform','translate('+(dx*-16)+','+(dy*-10)+')');
+      if(far) far.setAttribute('transform','translate('+(dx*-26)+','+(dy*-8)+')');
+      if(mid) mid.setAttribute('transform','translate('+(dx*-44)+','+(dy*-12)+')');
+    });
+  }
+}
+
+function jump(id){
+  var el=document.getElementById(id);
+  if(!el) return;
+  var top = el.getBoundingClientRect().top + (window.pageYOffset||document.documentElement.scrollTop) - 74;
+  try { window.scrollTo({top:top,behavior:'smooth'}); } catch(e){ window.scrollTo(0,top); }
+}
+function goHome(){ S.lane=null; S.qi=0; S.answers={}; S.grid={}; S.gate=null; renderHome(); }
+function startLane(id){ S.lane=id; S.qi=0; S.answers={}; S.grid={}; S.gate=null; renderQuiz(); }
+
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+function steps(){
+  var L=LANES[S.lane], out=[];
+  L.questions.forEach(function(q){ out.push(q.id==='GRID' ? L.gridQ : q); });
+  return out;
+}
+function totalSteps(){ return steps().length + 1; } // + gate
+
+function renderQuiz(){
+  S.view='quiz';
+  var L=LANES[S.lane], st=steps();
+  if(S.qi>=st.length){ return renderGate(); }
+  var q=st[S.qi];
+  var el=$('#app');
+  var pctDone = Math.round((S.qi/totalSteps())*100);
+
+  var body = (q.id==='grid') ? gridBody(L,q) : choiceBody(L,q);
+
+  el.innerHTML=''
+  +'<div class="qbar"><div class="wrap">'
+    +'<button class="qback" onclick="qBack()"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    + (S.qi===0 ? 'Back to the start' : 'Back') +'</button>'
+    +'<div class="prog"><i style="width:'+pctDone+'%"></i></div>'
+    +'<span class="qcount">Question '+(S.qi+1)+' of '+st.length+'</span>'
+  +'</div></div>'
+  +'<div class="quiz"><div class="wrap"><div class="qcard">'
+    +'<div class="qlane">'+esc(L.reportName)+' \u00b7 '+esc(L.label)+'</div>'
+    +'<h2>'+esc(q.title)+'</h2>'
+    +'<p class="qwhy">'+esc(q.why)+'</p>'
+    + body
+  +'</div></div></div>';
+
+  wireVoice();
+  window.scrollTo(0,0);
+}
+
+function choiceBody(L,q){
+  var cur=S.answers[q.id];
+  var s='<div class="opts">';
+  q.opts.forEach(function(o,i){
+    var sel = cur && cur.label===o.label ? ' sel':'';
+    s+='<button class="opt'+sel+'" data-i="'+i+'" onclick="pick(\''+q.id+'\','+i+')"><span class="dot"></span><span>'+esc(o.label)+'</span></button>';
+  });
+  s+='</div>';
+  s+= ownBox(q, cur);
+  s+='<div class="qnext"><button class="btn'+(cur?'':' out')+'" id="contBtn" onclick="qNext()">Continue <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+   + '<span class="tiny" id="contWarn"></span></div>';
+  return s;
+}
+
+function ownBox(q,cur){
+  var isNum = !!q.numeric;
+  var val = cur ? (isNum ? (cur.rawTyped||'') : (cur.typed||'')) : '';
+  var s='<div class="own">';
+  s+='<label>Or answer in your own words</label>';
+  if(isNum){
+    s+='<input id="ownIn" type="text" inputmode="decimal" placeholder="'+esc(q.numHint||'Type your own figure')+'" value="'+esc(val)+'" oninput="onOwn(\''+q.id+'\')">';
+    s+='<button class="mic hide" id="micBtn" onclick="toggleVoice()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="6" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 7.4a4.4 4.4 0 0 0 8.8 0M8 11.8V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Speak your answer</button>';
+    s+='<p class="note">'+esc(q.numHint||'')+' A number you type here replaces the band above and is used as your figure everywhere in the report.</p>';
+  } else {
+    s+='<textarea id="ownIn" rows="2" placeholder="Anything the options above do not cover" oninput="onOwn(\''+q.id+'\')">'+esc(val)+'</textarea>';
+    s+='<button class="mic hide" id="micBtn" onclick="toggleVoice()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="6" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 7.4a4.4 4.4 0 0 0 8.8 0M8 11.8V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Speak your answer</button>';
+    s+='<p class="note">Anything you type is quoted word for word in the report and in Part 6, tagged as typed. It shapes what the report says about you. It never changes a score, because scores only come from tapped answers.</p>';
+  }
+  s+='</div>';
+  return s;
+}
+
+function gridBody(L,q){
+  var s='<div class="gq">';
+  q.rows.forEach(function(row){
+    var ci=S.grid[row.id];
+    s+='<div class="gq-row'+(ci!=null?' done':'')+'" id="gr-'+row.id+'"><b>'+esc(row.label)+'</b><div class="chips">';
+    q.cols.forEach(function(c,i){
+      s+='<button class="chip'+(ci===i?' sel':'')+'" onclick="pickGrid(\''+row.id+'\','+i+')">'+esc(c.label)+'</button>';
+    });
+    s+='</div></div>';
+  });
+  s+='</div>';
+  s+='<div class="own"><label>Or answer in your own words</label>'
+   + '<textarea id="ownIn" rows="2" placeholder="Anything about how your records work that the rows above miss" oninput="onOwn(\'grid\')">'+esc((S.answers['grid']&&S.answers['grid'].typed)||'')+'</textarea>'
+   + '<button class="mic hide" id="micBtn" onclick="toggleVoice()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="6" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 7.4a4.4 4.4 0 0 0 8.8 0M8 11.8V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Speak your answer</button>'
+   + '<p class="note">Quoted word for word in Part 6, tagged as typed. It never changes a score.</p></div>';
+  s+='<div class="qnext"><button class="btn out" id="contBtn" onclick="qNext()">Continue <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+   +'<span class="tiny" id="gridCount">'+Object.keys(S.grid).length+' of '+q.rows.length+' answered</span></div>';
+  return s;
+}
+
+function pick(qid,i){
+  var st=steps(), q=null;
+  st.forEach(function(x){ if(x.id===qid) q=x; });
+  if(!q) return;
+  var o=q.opts[i];
+  var prev=S.answers[qid]||{};
+  S.answers[qid]={ label:o.label, opt:o, score:o.score!=null?o.score:null, typed:prev.typed||'', rawTyped:prev.rawTyped||'', numeric:prev.numeric!=null?prev.numeric:null, qtitle:q.title };
+  $$('.opt').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-i')==String(i)); });
+  var cb=$('#contBtn'); if(cb) cb.classList.remove('out');
+  var ta=$('#ownIn');
+  var typing = ta && (document.activeElement===ta || (ta.value||'').trim().length>0);
+  if(!typing) setTimeout(qNext,380);
+}
+
+function pickGrid(rowId,i){
+  S.grid[rowId]=i;
+  var L=LANES[S.lane], q=L.gridQ;
+  var row=$('#gr-'+rowId);
+  if(row){
+    row.classList.add('done');
+    $$('.chip',row).forEach(function(c,ci){ c.classList.toggle('sel', ci===i); });
+  }
+  var n=Object.keys(S.grid).length;
+  var gc=$('#gridCount'); if(gc) gc.textContent=n+' of '+q.rows.length+' answered';
+  var cb=$('#contBtn'); if(cb && n===q.rows.length) cb.classList.remove('out');
+}
+
+function onOwn(qid){
+  var el=$('#ownIn'); if(!el) return;
+  var v=el.value;
+  var st=steps(), q=null; st.forEach(function(x){ if(x.id===qid) q=x; });
+  if(!S.answers[qid]) S.answers[qid]={ label:null, opt:null, score:null, qtitle:q?q.title:'' };
+  var a=S.answers[qid];
+  if(q && q.numeric){
+    a.rawTyped=v;
+    var m=String(v).replace(/[, ]/g,'').match(/-?\d+(\.\d+)?/);
+    a.numeric = m ? parseFloat(m[0]) : null;
+  } else {
+    a.typed=v;
+  }
+}
+
+function qNext(){
+  var st=steps(), q=st[S.qi];
+  if(q.id==='grid'){
+    if(Object.keys(S.grid).length < q.rows.length){
+      var gc=$('#gridCount'); if(gc){ gc.textContent='Answer every row before continuing \u2014 '+Object.keys(S.grid).length+' of '+q.rows.length+' done'; gc.style.color='#B0402A'; }
+      return;
+    }
+  } else {
+    var a=S.answers[q.id];
+    var hasTap = a && a.label;
+    var hasNum = a && q.numeric && a.numeric!=null;
+    if(!hasTap && !hasNum){
+      var w=$('#contWarn'); if(w){ w.textContent='Tap one of the options above to continue.'; w.style.color='#B0402A'; }
+      return;
+    }
+    if(!hasTap && hasNum){ a.label=a.rawTyped.trim(); a.opt={val:a.numeric}; a.typedOnly=true; }
+  }
+  S.qi++;
+  if(S.qi>=st.length) renderGate(); else renderQuiz();
+}
+function qBack(){
+  if(S.qi===0){ goHome(); return; }
+  S.qi--; renderQuiz();
+}
+
+/* voice */
+var _rec=null;
+function wireVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var b=$('#micBtn');
+  if(SR && b) b.classList.remove('hide');
+}
+function toggleVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  var b=$('#micBtn'), ta=$('#ownIn');
+  if(_rec){ _rec.stop(); _rec=null; b.classList.remove('rec'); b.innerHTML=b.innerHTML.replace('Listening\u2026','Speak your answer'); return; }
+  _rec=new SR(); _rec.lang='en-US'; _rec.interimResults=false;
+  _rec.onresult=function(e){
+    var t=e.results[0][0].transcript;
+    ta.value=(ta.value?ta.value+' ':'')+t;
+    ta.dispatchEvent(new Event('input'));
+  };
+  _rec.onend=function(){ _rec=null; if(b){ b.classList.remove('rec'); b.innerHTML=b.innerHTML.replace('Listening\u2026','Speak your answer'); } };
+  _rec.start(); b.classList.add('rec'); b.innerHTML=b.innerHTML.replace('Speak your answer','Listening\u2026');
+}
+
+/* =========================================================
+   GATE
+   ========================================================= */
+function renderGate(){
+  S.view='gate';
+  var L=LANES[S.lane];
+  var ps=pillarScores(L), w=weakest(L,ps), b=bandFor(ps[w]);
+  var el=$('#app');
+  el.innerHTML=''
+  +'<div class="qbar"><div class="wrap">'
+    +'<button class="qback" onclick="gateBack()"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the last question</button>'
+    +'<div class="prog"><i style="width:92%"></i></div>'
+    +'<span class="qcount">Last step</span>'
+  +'</div></div>'
+  +'<div class="quiz"><div class="wrap"><div class="gate">'
+    +'<h2>Your report is built. Where should it go?</h2>'
+    +'<p class="tiny">Six parts, roughly a ten minute read, and written so it still makes sense when you forward it to someone who never saw these questions.</p>'
+    +'<div class="teaser"><b>A preview of what is inside</b>'
+      +'<p>Your weakest of four areas is <b>'+esc(pillarName(L,w))+'</b> at <b>'+ps[w].toFixed(1)+' of 10</b>, which puts you in <b>'+esc(L.bands[b].n)+'</b>. The report explains what that means, what it is costing you a year in your own figures, and the first thing to do about it.</p></div>'
+    +'<div class="fields">'
+      +'<input id="gFirst" placeholder="First name" autocomplete="given-name">'
+      +'<input id="gLast" placeholder="Surname" autocomplete="family-name">'
+      +'<input class="full" id="gCo" placeholder="'+(L.id==='producer'?'Dairy or business name':'Practice or business name')+'" autocomplete="organization">'
+      +'<input class="full" id="gMail" type="email" placeholder="Work email" autocomplete="email">'
+    +'</div>'
+    +'<div class="err hide" id="gErr"></div>'
+    +'<div class="qnext"><button class="btn" onclick="unlock()">Show me the report <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
+    +'<p class="fine">All four fields are needed so the report can be addressed properly and sent on. The next screen tells you exactly what happened to your details: whether the report was emailed to you, whether it only reached the Milc Group team, or whether this build has no server behind it and nothing was sent at all.</p>'
+  +'</div></div></div>';
+  window.scrollTo(0,0);
+}
+function gateBack(){ S.qi=steps().length-1; renderQuiz(); }
+function unlock(){
+  var f=$('#gFirst').value.trim(), l=$('#gLast').value.trim(), c=$('#gCo').value.trim(), m=$('#gMail').value.trim();
+  var e=$('#gErr');
+  if(!f||!l||!c||!m || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){
+    e.classList.remove('hide');
+    e.textContent='Fill in all four fields, and check the email address, so the report can be addressed and forwarded properly.';
+    return;
+  }
+  S.gate={first:f,last:l,company:c,email:m};
+  renderReport();
+}
+
+
+/* =========================================================
+   REPORT
+   ========================================================= */
+var SHORTMAP = {
+  'producer:health':'Cow health & treatments', 'producer:repro':'Breeding & repro',
+  'producer:loads':'Daily feed loads', 'producer:inv':'Feed inventory',
+  'producer:parlor':'Parlor & pulsation', 'producer:milk':'Milk weights',
+  'producer:train':'Training records', 'producer:tasks':'Shift tasks & messages',
+  'adviser:rations':'Feed loads as fed', 'adviser:health':'Herd health events',
+  'adviser:prod':'Production by pen', 'adviser:parlor':'Parlor performance',
+  'adviser:trend':'Historical trends', 'adviser:prot':'Protocol compliance',
+  'adviser:ba':'Before and after', 'adviser:value':'Client\u2019s view of value'
+};
+var R = {};   // computed report model
+
+function buildModel(){
+  var L=LANES[S.lane];
+  var ps=pillarScores(L);
+  var w=weakest(L,ps);
+  var b=bandFor(ps[w]);
+  var cost=computeCost(L);
+  var rank=ranking(L,ps);
+  var reg=register(L,ps);
+  var bs=blindSpot(L);
+  var avg = L.pillars.reduce(function(a,p){return a+ps[p.id];},0)/L.pillars.length;
+  var focus = reg.length ? reg.slice(0,3) : lowestRows(L,3);
+  R = { L:L, ps:ps, w:w, b:b, cost:cost, rank:rank, reg:reg, bs:bs, avg:avg, focus:focus, clean:(reg.length===0),
+        goal:(S.answers['goal']&&(S.answers['goal'].typed&&S.answers['goal'].typed.trim()? S.answers['goal'].typed.trim(): S.answers['goal'].label)) || 'not stated',
+        who:S.gate.first+' '+S.gate.last, co:S.gate.company };
+}
+
+function fixSize(sc){
+  if(sc>=6) return { v:'A targeted tidy-up', d:'Weeks on one area. The larger sizes are a focused rollout and a full connection.' };
+  if(sc>=4) return { v:'A focused rollout', d:'Weeks to a quarter on one area. Smaller is a tidy-up, larger is a full connection.' };
+  return { v:'A full connection', d:'A quarter or more across the operation, because your weakest area sits under 4 of 10.' };
+}
+
+function renderReport(){
+  S.view='report';
+  buildModel();
+  var L=R.L, ps=R.ps, w=R.w, wn=pillarName(L,w);
+  var el=$('#app');
+  el.innerHTML = partNav() + walkRail() +
+    repHero() + repToc()
+    + part1() + part2() + part3() + part4() + part5() + part6() + appendix() + closing();
+  armReveal(); wirePartNav(); postLead();
+  setTimeout(function(){ $$('.bar .fill').forEach(function(f){ f.style.width=f.getAttribute('data-w'); }); },90);
+  window.scrollTo(0,0);
+}
+
+var STOPS=[
+  {n:1,t:'The verdict',m:3,w:'Where you land, what the band means, and the numbers behind it.'},
+  {n:2,t:'Where your numbers live',m:3,w:'The map your own answers drew. Usually the moment the conversation starts.'},
+  {n:3,t:'What it costs',m:4,w:'The figure, and the arithmetic that produced it from your own numbers.'},
+  {n:4,t:'The blind spot',m:3,w:'The one risk you did not raise yourself.'},
+  {n:5,t:'Your biggest gap, and its fix',m:4,w:'The worst scoring answer, the module that closes it, and where to start.'},
+  {n:6,t:'The first 90 days',m:3,w:'The plan, the trajectory, and the smallest thing you could say yes to.'}
+];
+function walkRail(){
+  var s='<div class="walkrail" id="walkrail"><div class="wrap">'
+   +'<div class="wr-head"><b>20 minute walkthrough</b><span>Six stops. The full report is still underneath, nothing has been deleted.</span></div>'
+   +'<div class="wr-stops">';
+  STOPS.forEach(function(x){
+    s+='<button class="wr-s" data-n="'+x.n+'" onclick="goStop('+x.n+')"><i>'+x.n+'</i><b>'+esc(x.t)+'</b><em>'+x.m+' min</em></button>';
+  });
+  s+='</div><div class="wr-foot"><span id="wrWhy"></span>'
+   +'<button class="btn sm out" onclick="toggleWalk(false)">Show the full report</button></div>'
+   +'</div></div>';
+  return s;
+}
+function toggleWalk(on){
+  document.body.classList.toggle('walk', !!on);
+  var r=$('#walkrail'); if(r) r.classList.toggle('show', !!on);
+  var pn=$('#partnav'); if(pn && on) pn.classList.remove('show');
+  if(on) goStop(1); else { window.scrollTo({top:0,behavior:'smooth'}); }
+}
+function goStop(n){
+  $$('.wr-s').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-n')==String(n)); });
+  var st=null; STOPS.forEach(function(x){ if(x.n===n) st=x; });
+  var why=$('#wrWhy'); if(why && st) why.textContent='Stop '+n+' of 6 \u00b7 '+st.w;
+  var el=document.querySelector('.spine[data-stop="'+n+'"]');
+  if(el){
+    var top=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-196;
+    try{ window.scrollTo({top:top,behavior:'smooth'}); }catch(e){ window.scrollTo(0,top); }
+  }
+}
+function partNav(){
+  var t=[['p1','1 \u00b7 Diagnosis'],['p2','2 \u00b7 Cost'],['p3','3 \u00b7 Exposure'],['p4','4 \u00b7 Fix map'],['p5','5 \u00b7 Plan'],['p6','6 \u00b7 Receipts']];
+  var s='<div class="partnav" id="partnav"><div class="wrap">';
+  t.forEach(function(x){ s+='<a role="button" tabindex="0" data-t="'+x[0]+'" onclick="jump(\''+x[0]+'\')" onkeydown="if(event.key===\'Enter\'){jump(\''+x[0]+'\')}">'+x[1]+'</a>'; });
+  s+='</div></div>';
+  return s;
+}
+function wirePartNav(){
+  var nav=$('#partnav'); if(!nav) return;
+  var links=$$('a',nav);
+  function upd(){
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    var p1=$('#p1');
+    nav.classList.toggle('show', p1 ? y > p1.offsetTop-260 : false);
+    var cur=null;
+    links.forEach(function(a){
+      var sec=$('#'+a.getAttribute('data-t'));
+      if(sec && sec.getBoundingClientRect().top < 180) cur=a;
+    });
+    links.forEach(function(a){ a.classList.toggle('on', a===cur); });
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  upd();
+}
+
+var API_BASE = '';
+function setNote(html){ var el=$('#deliveryNote'); if(el) el.innerHTML=html; }
+function postLead(){
+  var body = {
+    first:S.gate.first, last:S.gate.last, company:S.gate.company, email:S.gate.email,
+    lane:R.L.id, laneLabel:R.L.label, role:(S.answers.role&&S.answers.role.label)||'',
+    verdict:R.L.bands[R.b].n, weakest:pillarName(R.L,R.w), weakestScore:R.ps[R.w],
+    connection:Math.round(R.avg*10), gaps:R.reg.length,
+    costLow:Math.round(R.cost.low), costHigh:Math.round(R.cost.high), costMid:Math.round(R.cost.mid),
+    goal:R.goal, firstMove:R.rank[0].move.name, reportName:R.L.reportName
+  };
+  var done=false;
+  var t=setTimeout(function(){ if(!done){ done=true; noBackend(); } }, 6000);
+  try{
+    fetch(API_BASE+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function(j){
+        if(done) return; done=true; clearTimeout(t);
+        var rib=$('#ribbon'); if(rib) rib.style.display='none';
+        if(j && j.emailed){
+          setNote('<b>Sent.</b> This report has just been emailed to '+esc(S.gate.email)+' with a booking link, and a copy has gone to the Milc Group team. It is also on screen below, and the buttons at the end let you download or share it.');
+        } else {
+          setNote('<b>Your details have reached the Milc Group team.</b> Email delivery is not switched on for this build, so nothing has been sent to your inbox. Use <b>Download this report</b> or <b>Email me this report</b> at the end to keep a copy.');
+        }
+      })
+      .catch(function(){ if(!done){ done=true; clearTimeout(t); noBackend(); } });
+  }catch(e){ if(!done){ done=true; clearTimeout(t); noBackend(); } }
+}
+function noBackend(){
+  setNote('<b>Demo preview.</b> There is no server behind this build, so nothing has been sent or stored anywhere. In the live version this report emails itself to '+esc(S.gate.email)+' with a booking link, and notifies the Milc Group team. Use <b>Download this report</b> or <b>Email me this report</b> at the end to keep a copy.');
+}
+
+function repHero(){
+  var L=R.L, w=R.w, ps=R.ps;
+  return '<section class="rephero"><div class="wrap">'
+  +'<div class="rh-kick">'+esc(L.reportName)+'</div>'
+  +'<div class="rh-for">Prepared for '+esc(R.who)+' at '+esc(R.co)+' \u00b7 built by Milc Group</div>'
+  +'<div class="rh-score"><b>'+ps[w].toFixed(1)+'</b><span>of 10 \u00b7 weakest area</span></div>'
+  +'<p class="rh-line">Your weakest area is <b>'+esc(pillarName(L,w))+'</b>, and your whole operation moves at its pace.</p>'
+  +'<div class="walkcta"><div><b>Short on time, or going through this with somebody?</b><span>Six stops, twenty minutes, in the order the conversation actually runs. Nothing is removed, it is just a path through it.</span></div>'
+  +'<button class="btn" onclick="toggleWalk(true)">Walk it in 20 minutes</button></div>'
+  +'<div class="whatis"><b>What a connection check is, in one line.</b> Milc Group\u2019s one\u2122 platform connects a dairy operation so every number lives in one place. This check scores what you have today: how joined up your records already are, what the gaps cost you a year in your own figures, and which module closes each one. It is a free check, not an install, and it commits you to nothing.</div>'
+  +'<div class="demo-note" id="deliveryNote"><b>Saving your details\u2026</b> One moment.</div>'
+  +'</div></section>';
+}
+
+function repToc(){
+  var t=[
+    ['Part 1','The diagnosis','Your four areas scored, and where your numbers live'],
+    ['Part 2','The cost','What standing still costs, in your own figures'],
+    ['Part 3','The exposure','The blind spot, and one check on each of your four areas'],
+    ['Part 4','The fix map','Every gap, and the module that closes it'],
+    ['Part 5','The plan','90 days sequenced around your goal'],
+    ['Part 6','The receipts','Where every answer went, so you can check the working']
+  ];
+  var s='<section class="toc"><div class="wrap"><div class="toc-g">';
+  t.forEach(function(x,i){
+    s+='<a role="button" tabindex="0" onclick="jump(\'p'+(i+1)+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();jump(\'p'+(i+1)+'\')}"><b>'+x[0]+'</b><strong>'+x[1]+'</strong><span>'+x[2]+'</span></a>';
+  });
+  s+='</div></div></section>';
+  return s;
+}
+
+/* ---------------- PART 1 ---------------- */
+function part1(){
+  var L=R.L, ps=R.ps, w=R.w, b=R.b, wn=pillarName(L,w);
+  var fs=fixSize(ps[w]);
+  var isPain = ps[w]<=5;
+  var gaps=R.reg.length;
+  var typicalDelta = r1(ps[w]-TYPICAL);
+
+  var s='<section class="part reveal" id="p1"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 1</div><h2>The diagnosis</h2>'
+  +'<p>Four areas, each scored 1 to 10 from the answers you tapped. The verdict follows your weakest area, never the average. That is not a scoring quirk. A dairy runs at the pace of the thing nobody can see, so the least visible area is where the work starts.</p></div>';
+
+  /* 15 seconds */
+  s+='<div class="sec spine" data-stop="1"><div class="fifteen"><h3>Your diagnosis in 15 seconds</h3><ul>'
+  +'<li>Standing still costs an estimated <b>'+money(R.cost.low)+' to '+money(R.cost.high)+' a year</b>, from your own figures. The arithmetic is printed in Part 2.</li>'
+  +'<li>Your weakest of four areas is <b>'+esc(wn)+' at '+ps[w].toFixed(1)+' of 10</b>, which lands in <b>'+esc(L.bands[b].n)+'</b>: '+esc(L.bands[b].s.charAt(0).toLowerCase()+L.bands[b].s.slice(1))+'.</li>'
+  +'<li>This is a <b>'+(isPain?'painkiller':'vitamin')+'</b>: it is '+(isPain?'costing you now, not insurance for later':'strengthening a position that is already sound')+'. Both terms are defined below the ladder.</li>'
+  +'<li><b>'+gaps+' gap'+(gaps===1?'':'s')+' found</b>, each named and matched to its fix in Part 4.</li>'
+  +'<li>Everything below is built around your stated goal: <b>'+esc(R.goal)+'</b></li>'
+  +'</ul></div></div>';
+
+  /* verdict cards */
+  s+='<div class="sec spine" data-stop="1"><div class="verdictbar">'
+   +'<div><div class="t">Your verdict</div><div class="vb-word">'+esc(L.bands[b].n)+'</div>'
+   +'<p><b>'+esc(L.bands[b].n)+' means:</b> '+esc(L.bands[b].d)+'</p>'
+   +'<p style="margin-top:9px">Set by your weakest area, '+esc(wn)+' at '+ps[w].toFixed(1)+' of 10, never by your average. All four bands are shown here with what each one means, and your place is marked. The fuller description of each, plus how far you are from the next one up, is in the ladder further down this part.</p></div>'
+   +'<div class="vb-strip">';
+  L.bands.slice().reverse().forEach(function(bd,i){
+    var idx = 3-i;
+    s+='<div class="vb-seg'+(idx===b?' on':'')+'"><span>'+esc(bd.r)+'</span><b>'+esc(bd.n)+'</b>'
+     +'<i>'+esc(bd.s)+'</i>'
+     +(idx===b?'<em>You \u00b7 '+ps[w].toFixed(1)+'</em>':'')+'</div>';
+  });
+  s+='</div></div></div>';
+
+  s+='<div class="sec spine" data-stop="1"><div class="sec-lbl">The numbers behind that verdict \u00b7 one line each</div><div class="tiles">'
+  + tile('Cost of standing still', money(R.cost.mid), 'Midpoint of the Part 2 range. Your number, not ours.')
+  + tile('Connection score', Math.round(R.avg*10)+'%', 'The average of your four area scores. 70% and above is strong.')
+  + tile('Vs the reference point', (typicalDelta>=0?'+':'')+typicalDelta.toFixed(1)+' pts', 'Your weakest area against a stated planning value of '+TYPICAL.toFixed(1)+'. Not a survey.')
+  + tile('Gaps found', ''+gaps, 'Answers scoring under 6.5. Every one is named and matched to its fix in Part 4.')
+  + tile(L.id==='producer'?'Herd size':'Dairies served', S.answers[L.id==='producer'?'cows':'clients'].label, L.id==='producer'?'Every dollar in Part 2 is built on this and your feed cost.':'Sets the per client figure in Part 2.')
+  + tile('Fix size', fs.v, fs.d)
+  +'</div></div>';
+
+  /* ladder */
+  s+='<div class="sec"><div class="sec-lbl">Where you sit: the scale, and your place on it</div>'
+  +'<div class="card"><p class="tiny">The same four bands as the strip above, in full rather than in one line, with how far you are from the next one up. Set by your weakest area: <b>Connected is 8 or above \u00b7 Mostly joined up is 6 to 8 \u00b7 Disconnected is 4 to 6 \u00b7 Running blind is under 4</b>. A 10 does not exist. The gap to 10 is the gap the plan in Part 5 closes.</p>'
+  +'<div class="ladder">';
+  L.bands.forEach(function(bd,i){
+    var you = i===b;
+    var next = i===b-1;
+    var extra='';
+    if(next){
+      var need = (i===0?8:(i===1?6:4)) - ps[w];
+      extra=' <b>The next rung up. You are '+r1(need).toFixed(1)+' points on '+wn+' from here.</b>';
+    }
+    s+='<div class="rung'+(you?' you':'')+(next?' next':'')+'">'
+      +'<div><span class="band-n">'+esc(bd.n)+'</span><span class="band-r">'+esc(bd.r)+'</span></div>'
+      +'<p>'+(you?'<span class="youtag">You are here \u00b7 '+ps[w].toFixed(1)+'</span><br>':'')+esc(bd.d)+extra+'</p></div>';
+  });
+  s+='</div></div></div>';
+
+  /* pillars */
+  s+='<div class="sec"><div class="sec-lbl">Four areas: each one, scored from your answers</div>'
+  +'<p class="tiny" style="margin-bottom:12px">Each runs 1 to 10 and states what a 1 and a 10 look like, so the number has something to mean. Under each area, every answer that fed it is shown as its own scored row, so nothing is averaged out of sight.</p>';
+  var rows=pillarRows(L);
+  L.pillars.forEach(function(p){
+    var sc=ps[p.id], isW=p.id===w;
+    var d=r1(sc-TYPICAL);
+    s+='<div class="pill-card">'
+      +'<div class="pill-top"><h4>'+esc(p.name)+'</h4>'
+      +(isW?'<span class="badge warn">Weakest</span>':'')
+      +'<span class="badge grey">'+(d>=0?'+':'')+d.toFixed(1)+' vs the reference point</span>'
+      +'<span class="pill-score">'+sc.toFixed(1)+' <span>of 10</span></span></div>'
+      +'<p class="pill-desc">'+esc(p.desc)+'</p>'
+      +'<div class="bar"><div class="typ" style="left:40%;width:30%"></div>'
+        +'<div class="fill" data-w="'+(sc*10)+'%" style="width:0%"></div>'
+        +'<div class="you" style="left:calc('+(sc*10)+'% - 1.5px)"></div>'
+        +'<div class="lab" style="left:12px">You \u00b7 '+sc.toFixed(1)+'</div></div>'
+      +'<div class="anchors"><div><b>1 looks like:</b> '+esc(p.a1.replace(/^A 1 means /,''))+'</div>'
+        +'<div><b>10 looks like:</b> '+esc(p.a10.replace(/^A 10 means /,''))+'</div></div>'
+      +'<div class="rows">';
+    rows[p.id].forEach(function(r){
+      s+='<div class="row-a"><div><b>'+esc(r.label)+'</b><i>from your answer: \u201c'+esc(r.answer)+'\u201d</i></div><span class="s">'+r.score.toFixed(1)+'</span></div>';
+    });
+    s+='</div><p class="readrow"><b>How to read the rows:</b> each row is one of your answers, scored 1 to 10 against the anchors above; the area score is their average. The shaded band on the main bar marks 4 to 7, where most operations land. Below it is a live gap; above it is genuinely strong.</p></div>';
+  });
+  s+='</div>';
+
+  /* whiteboard map */
+  s+='<div class="sec spine" data-stop="2">'+whiteboardMap()+'</div>';
+
+  /* painkiller / vitamin */
+  s+='<div class="sec"><div class="sec-lbl">Painkiller or vitamin</div><div class="pkv">'
+  +'<h3 style="font-size:20px;margin-bottom:10px">Is this costing you now, or insurance for later?</h3><ul>'
+  +'<li><b>Painkiller:</b> an active weakness spending money or time every month. Fixing it removes a cost you are already paying.</li>'
+  +'<li><b>Vitamin:</b> nothing is failing. The work strengthens a sound position. Insurance for later.</li></ul>'
+  +'<div class="ruleline"><b>The printed rule:</b> a weakest area of 5 or below is a painkiller; above 5 is a vitamin. '
+  +'Yours is a <b>'+(isPain?'painkiller':'vitamin')+'</b>: '+esc(wn)+' sits at '+ps[w].toFixed(1)+', '
+  +(isPain?'so the cost in Part 2 is being spent now, not someday.':'so the cost in Part 2 is what you protect against, not what you are currently bleeding.')
+  +'</div></div></div>';
+
+  /* first move */
+  var top=R.rank[0];
+  s+='<div class="sec"><div class="sec-lbl">Your first move</div><div class="startsmall">'
+  +'<div class="k">Start here</div><h3>'+esc(top.move.name)+'</h3>'
+  +'<p>Your weakest area is '+esc(wn)+' at '+ps[w].toFixed(1)+' of 10, and the ranking in Part 4 points here first. One contained piece of work, with a before and after measured against the Part 2 figures, so the approach proves itself on your own numbers before anything bigger is committed. The full arithmetic behind that ranking is shown in Part 4.</p>'
+  +'</div></div>';
+
+  s+='<p class="tiny" style="margin-top:26px"><b>That is the diagnosis. Next: what standing still costs.</b></p>';
+  s+='</div></section>';
+  return s;
+}
+
+function tile(t,v,d){
+  return '<div class="tile"><div class="t">'+esc(t)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>';
+}
+function vc(t,v,d,hl,small,tiny,wide){
+  return '<div class="vc'+(hl?' hl':'')+(wide?' wide':'')+'"><div class="t">'+esc(t)+'</div>'
+    +'<div class="v'+(small||tiny?' sm':'')+'">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>';
+}
+
+/* ---------- signature: the map ---------- */
+function whiteboardMap(){
+  var L=R.L, q=L.gridQ;
+  var rows=q.rows, cols=q.cols;
+  var joined=0, alone=0, manual=0;
+  rows.forEach(function(r){ var i=S.grid[r.id];
+    if(i===4) joined++; else if(i===3) alone++; else manual++; });
+
+  var W=760, H=310, hubX=380, hubY=152;
+  var ys=[26,92,158,224];
+  var s='<div class="wbmap"><h3>'+(L.id==='producer'?'Where your numbers actually live':'How your client data actually reaches you')+'</h3>'
+   +'<p class="sub">'+(L.id==='producer'
+      ? 'This is the map your answers drew. Each block is one part of the operation. A solid green line means it feeds the same picture everyone else is looking at. A broken line, or no line, means it does not.'
+      : 'This is the map your answers drew. Each block is one thing you need from a client dairy. A solid green line means it reaches you without being asked for.')+'</p>'
+   +'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;margin-top:14px" role="img" aria-label="A map of which parts of the operation are connected">';
+
+  function pos(i){
+    var left = i<4;
+    return { x: left? 20:520, y: ys[i%4], cx: left? 240:520, side:left?1:-1 };
+  }
+  /* lines first */
+  rows.forEach(function(r,i){
+    var p=pos(i), ci=S.grid[r.id], col=cols[ci];
+    var x1 = p.cx, y1 = p.y+23;
+    var dash='none', wdt=2, op=1, x2=hubX+(i<4?-34:34), col2=col.colour;
+    var sgn = (i<4? -1 : 1);
+    if(ci===4){ dash='none'; wdt=3.4; x2 = hubX + sgn*40; }
+    else if(ci===3){ dash='none'; wdt=2.2; op=.8; x2 = hubX + sgn*75; }
+    else if(ci===2){ dash='7 6'; wdt=2.2; op=.75; x2 = hubX + sgn*100; }
+    else if(ci===1){ dash='3 7'; wdt=2.2; op=.65; x2 = hubX + sgn*118; }
+    else { dash='2 8'; wdt=2.2; op=.5; x2 = hubX + sgn*130; }
+    s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+hubY+'" stroke="'+col2+'" stroke-width="'+wdt+'" stroke-dasharray="'+dash+'" opacity="'+op+'" stroke-linecap="round"/>';
+    if(ci<3){ s+='<circle cx="'+x2+'" cy="'+hubY+'" r="3.4" fill="'+col2+'" opacity="'+op+'"/>'; }
+  });
+  /* hub */
+  s+='<circle cx="'+hubX+'" cy="'+hubY+'" r="52" fill="rgba(127,178,60,.16)"/>'
+   +'<circle cx="'+hubX+'" cy="'+hubY+'" r="40" fill="#3E6A1B" stroke="#7FB23C" stroke-width="2"/>'
+   +'<text x="'+hubX+'" y="'+(hubY+2)+'" text-anchor="middle" fill="#fff" font-family="Roboto,sans-serif" font-size="17" font-weight="700">one\u2122</text>'
+   +'<text x="'+hubX+'" y="'+(hubY+20)+'" text-anchor="middle" fill="#C9DCB5" font-family="Roboto Condensed,sans-serif" font-size="10.5" letter-spacing="1.2">ONE PICTURE</text>';
+  /* pills */
+  rows.forEach(function(r,i){
+    var p=pos(i), ci=S.grid[r.id], col=cols[ci];
+    s+='<g><rect x="'+p.x+'" y="'+p.y+'" width="220" height="46" rx="10" fill="'+col.colour+'" fill-opacity="'+(ci===4?'.30':'.16')+'" stroke="'+col.colour+'" stroke-width="1.4"/>'
+     +'<circle cx="'+(p.x+16)+'" cy="'+(p.y+16)+'" r="4.5" fill="'+col.colour+'"/>'
+     +'<text x="'+(p.x+28)+'" y="'+(p.y+20)+'" fill="#fff" font-family="Roboto,sans-serif" font-size="13" font-weight="500">'+esc(SHORTMAP[L.id+':'+r.id]||r.label)+'</text>'
+     +'<text x="'+(p.x+28)+'" y="'+(p.y+36)+'" fill="rgba(255,255,255,.62)" font-family="Roboto Condensed,sans-serif" font-size="11.5" letter-spacing=".6">'+esc(col.label.toUpperCase())+'</text></g>';
+  });
+  s+='</svg>';
+
+  s+='<div class="wbstats">'
+   +'<div><b>'+joined+' of '+rows.length+'</b><span>'+(L.id==='producer'?'joined to the same picture. A solid green line to the middle.':'reach you live, without being asked for.')+'</span></div>'
+   +'<div><b>'+alone+'</b><span>'+(L.id==='producer'?'sit in a system of their own. Real data, but nobody else can see it.':'you can pull yourself, but only from a separate system.')+'</span></div>'
+   +'<div><b>'+manual+'</b><span>'+(L.id==='producer'?'are recorded by hand. Each one is a place the same number gets written again.':'you assemble by hand. Each one is a place your week goes.')+'</span></div>'
+   +'</div>';
+  s+='<div class="wblegend">';
+  cols.forEach(function(c){ s+='<span><i style="background:'+c.colour+'"></i>'+esc(c.label)+'</span>'; });
+  s+='</div>';
+  s+='<p class="tiny" style="color:#B9B9B2;margin-top:14px"><b>How to read this map:</b> it is drawn only from the one screen where you tagged each area. The line style is the connection: solid and thick reaches the middle, thin stops short, dashed stops shorter, dotted barely leaves the block. Nothing here is estimated. It is your own answers, arranged.</p>';
+  s+='</div>';
+  return s;
+}
+
+/* ---------------- PART 2 ---------------- */
+function part2(){
+  var c=R.cost, L=R.L;
+  var s='<section class="part reveal" id="p2"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 2</div><h2>The cost</h2>'
+  +'<p>What the gaps in Part 1 cost over a year, while the current way of working stays as it is. Every figure is computed from numbers you gave us. Nothing here is invented, and nothing here is a Milc Group price.</p></div>';
+
+  s+='<div class="sec spine" data-stop="3"><div class="sec-lbl">The number, and exactly where it came from</div><div class="workblock"><ul>';
+  c.lines.forEach(function(l){
+    if(l.eq){ s+='<li><span class="eq">'+esc(l.eq)+'</span></li>'; }
+    else { s+='<li>We asked <b>'+esc(l.q)+'</b> \u00b7 you answered \u201c'+esc(l.a)+'\u201d \u00b7 '+esc(l.read)+'</li>'; }
+  });
+  s+='</ul><div class="hr"></div><div class="bignum"><b>'+money(c.low)+' to '+money(c.high)+'</b>'
+   +'<span>A year, on the current way of working. Your figures, our arithmetic, no guarantees.</span></div>';
+  if(c.notes.length){ s+='<p class="tiny" style="margin-top:14px"><b>An honest note:</b> '+esc(c.notes.join(' '))+'</p>'; }
+  s+='</div></div>';
+
+  s+='<div class="sec spine" data-stop="3"><div class="cards4">';
+  c.stats.forEach(function(st){ s+=vc(st.t, st.v, st.d); });
+  s+='</div></div>';
+
+  s+='<div class="sec"><div class="card"><div class="sec-lbl">What is deliberately not in this number</div>'
+  +'<p class="tiny">Only the two things you priced yourself are counted. '
+  +(L.id==='producer'
+    ? 'Milk left in the tank from a parlor running badly, cows treated late because the record was slow, and a failed audit are all real costs and none of them are in the figure above, because you did not price them and we will not invent them for you.'
+    : 'Clients lost at renewal because the value was never evidenced, and the work you turned down because your week was full, are both real costs and neither is in the figure above, because you did not price them and we will not invent them for you.')
+  +' If you want them in, bring your own numbers to the working session and they go straight in.</p></div></div>';
+
+  s+='<p class="tiny" style="margin-top:26px"><b>The cost is the symptom. Part 3 shows the exposure creating it.</b></p>';
+  s+='</div></section>';
+  return s;
+}
+
+/* ---------------- PART 3 ---------------- */
+function part3(){
+  var L=R.L, ps=R.ps, bs=R.bs;
+  var s='<section class="part reveal" id="p3"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 3</div><h2>The exposure</h2>'
+  +'<p>Two things, both at area level. First the blind spot: the risk your answers point at that you did not raise yourself. Then one check per area, four in all, turning each score into a question you can answer yes or no. <b>The individual gaps behind all of this are not listed here. They are in Part 4, each one next to the module that closes it, because a gap with no named fix is just a complaint.</b></p></div>';
+
+  s+='<div class="sec spine" data-stop="4"><div class="sec-lbl">The blind spot</div><div class="card">'
+  +'<h3>'+(bs.soft?'The thinnest point, and we will not overstate it':'The one thing you are not seeing')+'</h3>'
+  +'<p class="sub">Every report names one risk the reader did not raise themselves. It is computed by crossing your two lowest scoring answers. This is yours.</p>'
+  +(bs.soft
+    ? '<div class="ruleline" style="margin-bottom:14px">Nothing you told us scored low enough to call a real blind spot. Your two lowest answers still sit at '+bs.a.score.toFixed(1)+' and '+bs.b.score.toFixed(1)+' of 10. What follows is where you are relatively thinnest, not where you are exposed, and we would rather say that than manufacture a problem.</div>'
+    : '')
+  +'<ul style="padding-left:20px;display:grid;gap:10px;margin:0 0 14px">'
+  +'<li style="font-size:15.4px"><b>Answer one.</b> We asked '+esc(bs.a.qtext)+' and you answered \u201c'+esc(bs.a.answer)+'\u201d, which scored '+bs.a.score.toFixed(1)+'. '+(bs.soft?'It is your lowest answer.':'That is the lowest thing you told us, and it is what creates the exposure.')+'</li>'
+  +'<li style="font-size:15.4px"><b>Answer two.</b> We asked '+esc(bs.b.qtext)+' and you answered \u201c'+esc(bs.b.answer)+'\u201d, which scored '+bs.b.score.toFixed(1)+'. '+(bs.soft?'It is your second lowest.':'That is what removes the safety net that would normally catch the first one.')+'</li>'
+  +'<li style="font-size:15.4px"><b>They meet.</b> '+(bs.soft
+      ? 'If either one slips, '+esc(bs.a.pname)+' and '+esc(bs.b.pname)+' slip together, because they are the two thinnest supports under the same operation.'
+      : 'The moment '+esc(bs.a.pname)+' is tested for real, '+esc(bs.b.pname)+' is not in a state to absorb what it finds.')+'</li>'
+  +'</ul><div class="ruleline">'+(bs.soft?'Worth watching, not worth panicking about. It is the first thing to protect, not the first thing to fix.':'That combination, not either answer on its own, is the thing to fix first.')+'</div></div></div>';
+
+  s+='<div class="sec"><div class="sec-lbl">Four checks, one for each area</div>'
+   +'<p class="tiny" style="margin-bottom:12px">These are <b>area level, not answer level</b>. There is one check per area and every area gets one, so nothing is skipped and nothing is picked out. Part 4 works at answer level instead: one card per answer that scored under 6.5, with its fix.</p><div class="checks">';
+  L.pillars.forEach(function(p){
+    var sc=ps[p.id], ck=L.checks[p.id];
+    var lvl = sc<4?'h':(sc<7?'m':'l');
+    var lbl = lvl==='h'?'High risk':(lvl==='m'?'Medium risk':'Low risk');
+    s+='<div class="check"><div class="kick">'+esc(ck.kick)+'</div><h4>'+esc(ck.h)+'</h4>'
+      +'<p>'+esc(ck.p)+'</p>'
+      +'<div class="riskpill '+lvl+'">'+lbl+'</div>'
+      +'<div class="printed">'+esc(p.name)+' \u00b7 '+sc.toFixed(1)+'</div></div>';
+  });
+  s+='</div><p class="tiny" style="margin-top:12px"><b>The printed rule for all four:</b> the area score sets the risk. Under 4 is High \u00b7 4 to 7 is Medium \u00b7 7 or above is Low.</p></div>';
+
+  s+='<p class="tiny" style="margin-top:26px"><b>That is the exposure at area level. Part 4 goes to answer level: every gap, and the module that closes it.</b></p>';
+  s+='</div></section>';
+  return s;
+}
+
+
+/* ---------------- PART 4 ---------------- */
+function qTextFor(L,label){
+  var out=null;
+  L.gridQ.rows.forEach(function(r){ if(r.label===label) out='Where does \u201c'+r.label+'\u201d live today? (from the map screen)'; });
+  if(out) return out;
+  L.questions.forEach(function(q){ if(q.title && shortQ(q.title)===label) out=q.title; });
+  return out || label;
+}
+
+function part4(){
+  var L=R.L, ps=R.ps;
+  var s='<section class="part reveal" id="p4"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 4</div><h2>The fix map</h2>'
+  +'<p>Every gap matched to the part of the Milc Group platform accountable for closing it, in the same format for each, then the ranking that decides where to start. No packages and no price list. This section exists so every gap has a named owner, and the shape of anything beyond that stays a conversation.</p></div>';
+
+  s+='<div class="sec"><div class="sec-lbl">The modules doing the work</div>'
+  +'<p class="tiny" style="margin-bottom:12px">Every fix below names one of these, so accountability is never vague. They are modules of one\u2122, the platform Milc Group builds. Nothing here carries a price.</p><div class="mods">';
+  ['animal','feed','facility','people','scale','train'].forEach(function(k){
+    s+='<div class="mod"><b>'+MODULES[k].name+'</b><p>'+esc(MODULES[k].desc)+'</p></div>';
+  });
+  s+='</div><div class="card" style="margin-top:12px"><b style="color:#3E6A1B;font-size:16.5px">'+MODULES.one.name+'</b><p style="font-size:14.6px;color:#4A4A46;margin-top:5px">'+esc(MODULES.one.desc)+'</p></div></div>';
+
+  s+='<div class="sec spine" data-stop="5"><div class="sec-lbl">Every gap, in your words, matched to the module accountable for it'+(R.clean?'':' \u00b7 '+R.reg.length+' found')+'</div>'
+  +'<div class="card" style="margin-bottom:14px"><p class="tiny" style="margin:0"><b>What counts as a gap, and how these are ordered.</b> Every scoring answer that came in under 6.5 of 10 is a gap. Under 4 is High severity, 4 to 6.5 is Medium, and they run worst first. '
+  +'The unit here is <b>one answer, not one area</b>, which is what makes this different from the four checks in Part 3 rather than a repeat of them. '
+  +'Every gap gets the same card: no gap gets a shorter version than another, because if it was worth flagging it is worth naming the fix and the owner. '
+  +'It is a directional list to prioritise a conversation, not a substitute for somebody walking your '+(R.L.id==='producer'?'operation':'client book')+'.</p></div>';
+  if(R.clean){
+    s+='<div class="card" style="margin-bottom:12px"><h3>Nothing crossed the line</h3><p class="sub" style="margin-bottom:0">Not one of your answers came in under 6.5 of 10, so you have no gaps. That is the honest result and we are not going to pad it. What follows is simply your three lowest answers and the module that would close each one. They are relative gaps, not problems.</p></div>';
+  }
+  (R.clean ? R.focus : R.reg).forEach(function(r,gi){
+    var mods=r.move.mods.map(function(m){return MODULES[m].name;}).join(' + ');
+    s+='<div class="painrow'+(gi===0?' lead':'')+'">'
+      +'<div class="painL"><div class="k">You told us</div>'
+        +'<div class="quo">\u201c'+esc(r.answer)+'\u201d</div>'
+        +'<div class="meta"><b>In answer to:</b> '+esc(r.qtext||qTextFor(L,r.label))+'</div>'
+        +'<div class="meta"><b>Flagged in:</b> '+esc(r.pname)+' area (Part 1) \u00b7 '+ps[r.pid].toFixed(1)+' of 10 \u00b7 this answer scored '+r.score.toFixed(1)+(r.sev?' \u00b7 '+(r.sev==='h'?'High':'Medium')+' severity':'')+'</div>'
+        +'<div class="why"><b>Why it hurts:</b> '+esc(r.hurts||L.checks[r.pid].p)+'</div></div>'
+      +'<div class="painA">\u2192</div>'
+      +'<div class="painR"><div class="k">The fix, and who owns it</div>'
+        +'<span class="modpill">'+esc(mods)+'</span>'
+        +'<p>'+esc(mods)+' takes \u201c'+esc(r.answer)+'\u201d and does the work: '+esc(r.move.name.toLowerCase())+'. '+esc(r.move.wins)+'</p>'
+      +(r.good?'<div class="good"><b>What good looks like:</b> '+esc(r.good)+'</div>':'')+'</div>'
+      +'</div>'
+      +(gi===0?'<div class="walknote">Walkthrough mode is showing your worst scoring gap only. There '+((R.clean?R.focus.length:R.reg.length)-1===1?'is 1 more':'are '+((R.clean?R.focus.length:R.reg.length)-1)+' more')+' below in the full report, each in this same format.</div>':'');
+  });
+  s+='</div>';
+
+  s+='<div class="sec spine" data-stop="5"><div class="sec-lbl">Where to start: the ranking, and the maths behind it</div>'
+  +'<div class="card" style="margin-bottom:12px"><p class="tiny" style="margin:0">One move first, because trying to fix everything at once stalls everything at once. Every candidate move is scored the same way, out of 10: <b>impact 35 \u00b7 readiness 25 \u00b7 speed 20 \u00b7 fit 20</b>. '
+  +'Bands: <b>8 and above is an exceptional fit \u00b7 6.5 to 8 is a strong candidate \u00b7 5 to 6.5 is viable with preparation \u00b7 under 5 is not yet</b>. A 10 does not exist; the gap to 10 is the readiness gap the plan closes. '
+  +'<b>All four moves are scored below, nothing is hidden.</b> The top three become the three phases in Part 5, in that order. The fourth is not dropped, it is simply next.</p>'
+  +'<div class="hr"></div><p class="tiny" style="margin:0"><b>Where each sub-score comes from:</b> <b>impact</b> is 11 minus the Part 1 score of the area the move attacks, so a weaker area means a bigger impact. <b>Readiness</b> is the average of your other three areas, meaning what you already bring to it. <b>Speed</b> is set by the typical size of the work and is the one input that is not from your answers, so it is stated on every item. <b>Fit</b> is 9 when the move directly serves the goal you stated, otherwise 6.</p></div>';
+
+  R.rank.forEach(function(it,i){
+    var mods=it.move.mods.map(function(m){return MODULES[m].name;}).join(' + ');
+    s+='<div class="rank'+(i===0?' lead':'')+'"><div class="top"><span class="num">'+(i+1)+'</span><h4>'+esc(it.move.name)+'</h4>'
+      +'<span class="sc">'+it.score.toFixed(1)+' <em>/ 10 \u00b7 '+rankBand(it.score)+'</em></span></div>'
+      +'<span class="modpill" style="margin-top:9px">'+esc(mods)+'</span>'
+      +'<span class="phasetag">'+(i<3?'becomes phase '+(i+1):'follows the 90 days')+'</span>'
+      +'<div class="maths">Impact '+it.impact.toFixed(1)+' (11 \u2212 '+pillarName(L,it.pid)+' score of '+ps[it.pid].toFixed(1)+') \u00b7 '
+      +'Readiness '+it.readiness.toFixed(1)+' (average of your other three areas) \u00b7 '
+      +'Speed '+it.speed+' ('+esc(it.move.sr)+') \u00b7 '
+      +'Fit '+it.fit+' ('+(it.fit===9?'directly serves your stated goal':'adjacent to your stated goal')+')'
+      +'<span class="eq">Weighted: ('+it.impact.toFixed(1)+'\u00d70.35) + ('+it.readiness.toFixed(1)+'\u00d70.25) + ('+it.speed+'\u00d70.20) + ('+it.fit+'\u00d70.20) = '+it.score.toFixed(1)+'</span></div>'
+      +'<p class="wins">'+(i===0?'<b>Number one wins because</b> ':'')+esc(it.move.wins)+'</p></div>'
+      +(i===0?'<div class="walknote">Walkthrough mode is showing the number one move only. All four are scored in the full report, with the arithmetic for each.</div>':'');
+  });
+  s+='</div>';
+
+  s+='<p class="tiny" style="margin-top:26px"><b>A map is not a plan. Part 5 sequences it: one move first, then the rest in order.</b></p>';
+  s+='</div></section>';
+  return s;
+}
+
+/* ---------------- PART 5 ---------------- */
+function part5(){
+  var L=R.L, ps=R.ps, mid=R.cost.mid;
+  var top3=R.rank.slice(0,3);
+  var phaseMeta=[
+    {k:'Prove it \u00b7 Weeks 1 to 4', pctv:0.15,
+     lead:'The number one move from the Part 4 ranking, run small and measured: one contained piece of work with a before and after against the Part 2 figures.'},
+    {k:'Connect it \u00b7 Weeks 5 to 9', pctv:0.35,
+     lead:'This phase is the biggest drop on the chart below: with the first move proven, the second lands on ground that has already been cleared.'},
+    {k:'Compound \u00b7 Weeks 10 to 13', pctv:0.55,
+     lead:'The compounding phase. The first two moves hold while this one closes the remaining gap.'}
+  ];
+
+  var s='<section class="part reveal" id="p5"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 5</div><h2>The plan</h2>'
+  +'<p>One move first, then ninety days sequenced. The first fix takes the biggest bite, and every phase is filtered through the goal you gave us.</p></div>';
+
+  s+='<div class="sec"><div class="card" style="background:#3E6A1B;border-color:#3E6A1B;color:#fff">'
+  +'<div class="sec-lbl" style="color:#C9DCB5">Your 12 month goal, in your words</div>'
+  +'<div style="font-size:clamp(21px,3vw,28px);font-weight:700;line-height:1.25;margin-bottom:10px">\u201c'+esc(R.goal)+'\u201d</div>'
+  +'<p style="color:#D6E3C8;font-size:14.6px;margin:0">We asked what one outcome you most want in the next twelve months. If a step below does not serve this, it did not make the plan.</p></div></div>';
+
+  /* states */
+  var rows=pillarRows(L), lowest=R.focus;
+  s+='<div class="sec"><div class="states">'
+   +'<div class="state today"><div class="k">Today \u00b7 current state</div><ul>';
+  lowest.forEach(function(r){ s+='<li><b>'+esc(r.label)+'</b>'+esc(r.answer)+'</li>'; });
+  s+='</ul><div class="one">In one sentence: '+esc(R.co)+' is running a real operation, but it leans on '+esc(pillarName(L,R.w))+' at '+ps[R.w].toFixed(1)+' of 10, and the cost in Part 2 recurs every month whether or not anyone measures it.</div></div>'
+   +'<div class="state day90"><div class="k">Day 90 \u00b7 future state</div><ul>'
+   +'<li>'+esc(top3[0].move.name)+' delivered as one contained piece of work, with a measured before and after against the Part 2 figures</li>'
+   +'<li>'+esc(top3[1].move.name)+' underway with a named owner, not waiting on a hire</li>'
+   +'<li>The '+(L.id==='producer'?'people who key the numbers in':'client dairies you serve')+' working to one written way of recording, so nobody argues about which version is right</li>'
+   +'<li>The next move chosen from the evidence in this report, not from whatever went wrong that week</li>'
+   +'</ul><div class="one">In one sentence: by day 90 the case argues itself, because the measured fix, the second move and the shared way of recording already exist.</div></div>'
+   +'</div></div>';
+
+  /* phases */
+  s+='<div class="sec spine" data-stop="6"><div class="sec-lbl">Your first 90 days: three phases, each with a named owner</div>'
+  +'<p class="tiny" style="margin-bottom:12px">Every phase names the module doing the work, so nothing is ownerless. The sequence runs your weakest area first, because everything downstream reads from it.</p>';
+  top3.forEach(function(it,i){
+    var pm=phaseMeta[i], mods=it.move.mods.map(function(m){return MODULES[m].name;}).join(' \u00b7 ');
+    s+='<div class="phase"><div class="k">'+pm.k+'</div><h4>'+esc(it.move.name)+'</h4>'
+      +'<div class="owner">Delivered by: '+esc(mods)+'</div>'
+      +'<p>'+esc(pm.lead)+' '+esc(it.move.wins)+'</p>'
+      +'<div class="rec"><b>Cumulative cost avoided by the end of this phase:</b> about '+Math.round(pm.pctv*100)+'% of the Part 2 midpoint, roughly '+money(mid*pm.pctv)+' (an estimate, from your own figures, under the stated assumption below the chart).</div></div>';
+  });
+  s+='</div>';
+
+  /* trajectory */
+  s+='<div class="sec spine" data-stop="6"><div class="sec-lbl">The trajectory: what standing still costs at each milestone</div>'+trajectory(mid)+'</div>';
+
+  /* start small */
+  s+='<div class="sec spine" data-stop="6"><div class="startsmall"><div class="k">Start small, stack wins</div>'
+   +'<h3>'+esc(L.smallStep.title)+'</h3><p>'+esc(L.smallStep.p)+'</p></div></div>';
+
+  s+='<div class="sec"><div class="cards4" style="grid-template-columns:1fr 1fr">'
+   +'<div class="vc"><div class="t">Why now</div><div class="d" style="font-size:14.6px;margin-top:8px">Why this plan is within reach of '+esc(R.co)+': nothing in it needs a team you have not met or a system you have not seen. Phase one starts with '+(L.id==='producer'?'records your people already keep, recorded once instead of three times':'one client dairy and a permission on an account they already have')+'. That is exactly what the Part 4 ranking was built to isolate.</div></div>'
+   +'<div class="vc"><div class="t">The return</div><div class="d" style="font-size:14.6px;margin-top:8px">Where the return comes from: the '+money(mid)+' you priced yourself in Part 2, avoided month by month as the phases land, plus an operation that can be handed to somebody else without handing over your memory with it. Estimates, from your own figures, never invented.</div></div>'
+   +'</div></div>';
+
+  s+='<p class="tiny" style="margin-top:26px"><b>If the plan looks right, check the workings. Part 6 shows them.</b></p>';
+  s+='</div></section>';
+  return s;
+}
+
+function trajectory(mid){
+  var vals=[mid, mid*0.85, mid*0.65, mid*0.45];
+  var labs=['Today','Day 30','Day 60','Day 90'];
+  var W=700,H=250, xs=[70,270,470,640], yTop=28, yBot=180;
+  function y(v){ return yTop + ((mid - v)/(mid - mid*0.45))*(yBot-yTop); }
+  var pts=vals.map(function(v,i){ return xs[i]+','+y(v); }).join(' ');
+  var area='70,'+yBot+' '+pts+' 640,'+yBot;
+  var s='<div class="chartcard">'
+   +'<p class="tiny"><b>How to read it:</b> the line starts at your Part 2 midpoint of '+money(mid)+' and falls as each phase lands: 15% by day 30, 35% by day 60, 55% by day 90. Worked in your own figures: day 90 = '+money(mid)+' \u00d7 (1 \u2212 55%) = '+money(mid*0.45)+' still exposed. The gap between the first dot and the last is what the plan protects. Each dot is a milestone. Lower is better.</p>'
+   +'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cost of standing still falling across three phases">'
+   +'<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#57892A" stop-opacity=".22"/><stop offset="100%" stop-color="#57892A" stop-opacity="0"/></linearGradient></defs>'
+   +'<line x1="70" y1="'+yBot+'" x2="660" y2="'+yBot+'" stroke="#D2D2C9" stroke-width="1.5"/>'
+   +'<polygon points="'+area+'" fill="url(#ag)"/>'
+   +'<polyline points="'+pts+'" fill="none" stroke="#57892A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  vals.forEach(function(v,i){
+    s+='<circle cx="'+xs[i]+'" cy="'+y(v)+'" r="7" fill="#fff" stroke="#3E6A1B" stroke-width="3.2"/>'
+     +'<text x="'+xs[i]+'" y="'+(y(v)-18)+'" text-anchor="middle" font-family="Roboto,sans-serif" font-size="15" font-weight="700" fill="#2B2B2B">'+money(v)+'</text>'
+     +'<text x="'+xs[i]+'" y="'+(yBot+24)+'" text-anchor="middle" font-family="Roboto Condensed,sans-serif" font-size="13" fill="#77776F" letter-spacing=".6">'+labs[i]+'</text>';
+  });
+  s+='</svg>'
+   +'<p class="tiny" style="margin-top:10px"><b>What drives this line:</b> the three phases above. Each drop <b>is</b> a phase landing, in the same order. The 15, 35 and 55% shares are stated planning assumptions, conservative and cumulative. They are not Milc Group claims and they are not measured results. They exist so the line can be drawn, and they get replaced by real milestones in a live engagement. The starting figure is yours.</p>'
+   +'</div>';
+  return s;
+}
+
+/* ---------------- PART 6 ---------------- */
+function part6(){
+  var L=R.L;
+  var s='<section class="part reveal nospine" id="p6"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Part 6</div><h2>The receipts</h2>'
+  +'<p>Every answer changed something in this report. Here is the trace, so you can check the working. If this was forwarded to you: it came from a four minute check answered by a colleague, and everything above traces back to these answers. Typed answers are quoted word for word, shape what the report says, and never change a score.</p></div>'
+  +'<div class="trace">';
+
+  /* grid rows */
+  L.gridQ.rows.forEach(function(row){
+    var i=S.grid[row.id]; if(i==null) return;
+    var col=L.gridQ.cols[i];
+    s+='<div class="tr"><div class="a">\u201c'+esc(col.label)+'\u201d<span class="tag">Tapped</span></div>'
+     +'<div class="q">In answer to: where does \u201c'+esc(row.label)+'\u201d live today?</div>'
+     +'<div class="w">\u2192 Scored '+esc(pillarName(L,row.pillar))+' at '+col.score.toFixed(1)+', and drew this block on the map in Part 1.</div></div>';
+  });
+  /* dedicated */
+  L.questions.forEach(function(q){
+    var a=S.answers[q.id]; if(!a) return;
+    if(a.label && !a.typedOnly){
+      s+='<div class="tr"><div class="a">\u201c'+esc(a.label)+'\u201d<span class="tag">Tapped</span></div>'
+       +'<div class="q">In answer to: '+esc(q.title)+'</div>'
+       +'<div class="w">\u2192 '+esc(whereItWent(q,a))+'</div></div>';
+    }
+    if(a.typed && a.typed.trim()){
+      s+='<div class="tr"><div class="a">\u201c'+esc(a.typed.trim())+'\u201d<span class="tag typed">Typed</span></div>'
+       +'<div class="q">Added in your own words on: '+esc(q.title)+'</div>'
+       +'<div class="w">\u2192 Quoted here word for word and carried into the working session notes. It shapes what the report says and, by the printed rule, changes no score.</div></div>';
+    }
+    if(a.rawTyped && a.rawTyped.trim() && a.numeric!=null){
+      s+='<div class="tr"><div class="a">\u201c'+esc(a.rawTyped.trim())+'\u201d<span class="tag typed">Typed figure</span></div>'
+       +'<div class="q">Added in your own words on: '+esc(q.title)+'</div>'
+       +'<div class="w">\u2192 A figure was found in what you typed, so '+num(a.numeric)+' replaced the band and was used as your number everywhere in Part 2.</div></div>';
+    }
+  });
+  var g=S.answers['grid'];
+  if(g && g.typed && g.typed.trim()){
+    s+='<div class="tr"><div class="a">\u201c'+esc(g.typed.trim())+'\u201d<span class="tag typed">Typed</span></div>'
+     +'<div class="q">Added in your own words on the map screen</div>'
+     +'<div class="w">\u2192 Quoted here word for word and carried into the working session notes. It changes no score.</div></div>';
+  }
+  s+='</div><p class="tiny" style="margin-top:14px"><b>Nothing you told us was decorative.</b> If an answer is not listed above, it was not asked.</p>';
+  s+='</div></section>';
+  return s;
+}
+function whereItWent(q,a){
+  if(q.pillar) return 'Scored '+pillarName(R.L,q.pillar)+' at '+(a.score!=null?a.score.toFixed(1):'\u2014')+', and set the matching check in Part 3.';
+  if(q.id==='goal') return 'Quoted at the top of Part 5. Every phase is filtered through it, and it set the fit score in the Part 4 ranking.';
+  if(q.id==='role') return 'Set the lens this report is written for. It changes the language, not the scores.';
+  if(q.id==='hours'||q.id==='rate'||q.id==='feedcost'||q.id==='cows'||q.id==='clients') return 'One of the figures behind every dollar in Part 2 and the trajectory in Part 5.';
+  return 'Fed the narrative in Part 1.';
+}
+
+/* ---------------- APPENDIX + CLOSING ---------------- */
+function appendix(){
+  var L=R.L;
+  var g=[
+    ['Connection check','The free check that comes before anything paid. Milc Group\u2019s one\u2122 platform connects a dairy operation. This check scores how joined up yours already is, prices the gaps in your own figures and names the module that closes each one. It is not an install, and it does not replace somebody walking your operation.'],
+    ['The six parts','Part 1 diagnoses, Part 2 prices the exposure, Part 3 names the exposure at area level, Part 4 goes answer by answer and maps every gap to the module that closes it, then ranks where to start, Part 5 sequences the plan, Part 6 shows the working.'],
+    ['The verdict bands', L.bands.slice().reverse().map(function(bd){ return bd.n+' ('+bd.r+') means '+bd.s.charAt(0).toLowerCase()+bd.s.slice(1)+'.'; }).join(' ')+' Your band is computed from your weakest area, never averaged up.'],
+    ['The four areas',L.pillars.map(function(p){return p.name;}).join('; ')+'. Each scored 1 to 10 from tapped answers, with anchors stating what a 1 and a 10 look like, and every feeding answer shown as its own scored row.'],
+    ['Connection score','Simply the average of your four area scores, shown as a percentage. It answers how joined up the operation is overall, not how good the operation is.'],
+    ['Painkiller or vitamin','Whether this is costing you now, or is insurance for later. It sets honest urgency, in either direction. The rule is printed in Part 1.'],
+    ['The blind spot','The one risk your answers point at that you did not name yourself, computed by crossing your two lowest scoring answers.'],
+    ['The gap list','Every scoring answer under 6.5 of 10, worst first: under 4 is High severity, 4 to 6.5 is Medium. It appears once, in Part 4, because every gap is shown next to the module that closes it. Directional, to prioritise a conversation.'],
+    ['Money figures','Computed only from figures you supplied, with the arithmetic printed where they appear. An estimate means an estimate from your own numbers. This report never invents money, and carries no prices for Milc Group work anywhere.'],
+    ['Ranking scores','Weighted 35 impact / 25 readiness / 20 speed / 20 fit, out of 10, with the arithmetic shown per item. A 10 does not exist; the gap to 10 is the readiness gap the plan closes.'],
+    ['The trajectory percentages','Conservative, cumulative planning assumptions for how much of the Part 2 figure each phase moves, applied to your own number and stated wherever they are used.'],
+    ['The reference point','A stated planning value of 6.0 of 10, used so your scores have something to sit against. It is not a measured industry survey and is never presented as one.'],
+    ['FARM, OSHA, BQA','The three record regimes a US dairy is most often judged against: the National Dairy FARM Program, workplace safety, and Beef Quality Assurance. All three are assessed on written records, not on whether the practice happened.']
+  ];
+  var s='<section class="part reveal nospine"><div class="wrap">'
+  +'<div class="part-head"><div class="n">Appendix</div><h2>How to read this report</h2>'
+  +'<p>This glossary travels with the report, because reports get forwarded to people who never saw the questions.</p></div><div class="gloss">';
+  g.forEach(function(x){ s+='<div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'; });
+  s+='</div></div></section>';
+  return s;
+}
+
+function closing(){
+  var L=R.L, mid=R.cost.mid;
+  var perMonth=money(mid/12);
+  return '<section class="part reveal"><div class="wrap"><div class="closing">'
+  +'<div class="cost">Every month on the current way of working spends about '+perMonth+' again. An estimate, from your own figures.</div>'
+  +'<p>'+esc(L.ctaLine)+'</p>'
+  +'<div class="ctas">'
+    +'<a class="btn" href="https://www.milcgroup.com/" target="_blank" rel="noopener">'+esc(L.ctaBtn)+'</a>'
+    +'<button class="btn out" onclick="dlReport()">Download this report</button>'
+    +'<button class="btn out" onclick="window.print()">Print it</button>'
+    +'<button class="btn out" onclick="mailReport()">Email me this report</button>'
+    +'<button class="btn out" onclick="waReport()">Send on WhatsApp</button>'
+    +'<button class="btn out" onclick="goHome()">Start again</button>'
+  +'</div>'
+  +'<div class="honest"><b>Honest by design, even where it costs the sale.</b> Every dollar figure above is computed from numbers you supplied. Scores come only from tapped answers; typed answers are quoted and never scored. Unmeasured means unmeasured and is labelled as such. No prices for Milc Group work appear anywhere in this report.<br><br>'
+  +'<b>Demo preview.</b> Download saves a real copy of this page. Email opens a draft in your mail app. WhatsApp opens a real share. The booking button opens milcgroup.com. In the live version the report emails itself on unlock and posts the lead to the Milc Group team.</div>'
+  +'</div>'
+  +'<p class="repfoot">Milc Group \u00b7 Software for every dairy \u00b7 Prepared '+new Date().toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})+' \u00b7 Built for Milc Group by Navvai</p>'
+  +'</div></section>';
+}
+
+/* ---------- share actions ---------- */
+function summaryText(){
+  var L=R.L, w=R.w;
+  return L.reportName+' for '+R.co+'\n'
+   +'Weakest area: '+pillarName(L,w)+' at '+R.ps[w].toFixed(1)+' of 10 ('+L.bands[R.b].n+')\n'
+   +'Cost of standing still: '+money(R.cost.low)+' to '+money(R.cost.high)+' a year, from our own figures\n'
+   +'First move: '+R.rank[0].move.name+'\n'
+   +'Goal it is built around: '+R.goal;
+}
+function dlReport(){
+  var clone=document.documentElement.cloneNode(true);
+  Array.prototype.slice.call(clone.querySelectorAll('script')).forEach(function(n){ n.parentNode.removeChild(n); });
+  var rib=clone.querySelector('#ribbon'); if(rib) rib.textContent='Saved copy \u00b7 demo preview';
+  var html='<!DOCTYPE html>'+clone.outerHTML;
+  var b=new Blob([html],{type:'text/html'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download='Milc-Group-'+R.L.reportName.replace(/\s+/g,'-')+'-'+R.co.replace(/[^A-Za-z0-9]+/g,'-')+'.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function mailReport(){
+  var s=encodeURIComponent(R.L.reportName+' \u2014 '+R.co);
+  var b=encodeURIComponent(summaryText()+'\n\n(The full six part report is on screen. Demo preview: in the live version the full branded report arrives by email automatically.)');
+  window.location.href='mailto:'+encodeURIComponent(S.gate.email)+'?subject='+s+'&body='+b;
+}
+function waReport(){
+  window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank');
+}
+
+/* ---------------- INIT ---------------- */
+renderHome();
+
+</script>
+</body>
+</html>
